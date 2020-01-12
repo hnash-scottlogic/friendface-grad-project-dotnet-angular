@@ -241,7 +241,7 @@ src/main/resources/application-local.yml
 
 Create a new file, `application-local.yml`, inside `src/main/resources` of `friendface-web`. This will house our _local developer environment_. We will put our password there:
 
-```yml
+```yaml
 spring.datasource.password: ''
 ```
 
@@ -286,3 +286,158 @@ Your application should now start up, and you should see a message logged:
 The following profiles are active: local
 ```
 
+## Define some entities
+
+Make a class `User`. This will be an Entity, which is a JPA concept saying "this Java class represents a record in a database":
+
+```java
+@Entity
+@Table(name="users")
+public class User {
+  @Id
+  @Column
+  private String username;
+
+  public String getUsername() {
+    return username;
+  }
+
+  public void setUsername(String username) {
+    this.username = username;
+  }
+}
+```
+
+When importing: prefer `javax.persistence` packages over `org.hibernate`, because `javax.persistence` is less implementation-specific. The moment we use Hibernate-specific functionality, we get locked in to Hibernate as our JPA implementation (and denies us the freedom to move to competing implementations like EclipseLink).
+
+We use `@Table` to specify which database table this class maps to.
+
+Likewise, we've mapped the property `username` to the database column of the same name.
+
+We're also relying on JavaBeans conventions (no-args public constructor, all properties publicly accessible).
+
+This is not a Spring Bean. Spring does not look for this class, but Hibernate does.
+
+## Define a repository
+
+Spring Data JPA knows how to provide basic database querying support — create, read, update, delete ("CRUD").
+
+We don't need to write any SQL queries to talk to the database. Nor do we need to write any Java code. Spring Data JPA can generate a lot of helpful functionality for us, based on its templates.
+
+Create an interface which extends `JpaRepository`:
+
+```java
+public interface UserRepository extends JpaRepository<User, String> {
+}
+```
+
+The generic bounds need to be an entity (User) and the type of its primary key (in our case, the primary key is `username`, a String).
+
+At runtime: Spring Data JPA will discover this interface, and will automatically generate an implementation of it for us, and register that implementation into Spring's IoC container (so we'll be able to inject a UserRepository wherever one is needed).
+
+## Define a controller
+
+Similar to GreetingController, but let's express a dependency on `UserRepository`. Spring will inject an auto-generated implementation of `UserRepository` into our `UserController`'s constructor.
+
+```java
+@RestController
+@RequestMapping("users")
+public class UserController {
+
+  private final UserRepository userRepository;
+
+  public UserController(UserRepository userRepository) {
+    this.userRepository = userRepository;
+  }
+
+  @GetMapping
+  public List<User> getUsers() {
+    return userRepository.findAll();
+  }
+}
+```
+
+We'll make use of `userRepository.findAll()`. This is one of many methods that `UserRepository` inherits from the `JpaRepository` interface.
+
+Visit http://localhost:8080/users in your web browser.
+
+You should see a JSON list returned, documenting our two hobbits.
+
+```json
+[
+  { "username": "frodo" },
+  { "username": "sam" }
+]
+```
+
+## View the generated SQL
+
+We just saw that Spring Data JPA just queried our database, but we didn't see what SQL query it used to do so. Let's get more detail on what it's doing.
+
+We'll want to add some more properties to our application config, but first let's tidy it a little, to avoid repetition.
+
+Your current `application.yml` can be reshaped to group properties together under common keys:
+
+```yaml
+spring.datasource:
+  url: jdbc:mariadb://localhost:3306/friendface
+  username: root
+  driver-class-name: org.mariadb.jdbc.Driver
+spring.jpa:
+  hibernate.ddl-auto: validate
+  properties.hibernate:
+    dialect: org.hibernate.dialect.MariaDB103Dialect
+```
+
+Now let's add a few more properties, inside `spring.jpa.properties.hibernate`:
+
+```yaml
+    show_sql: true
+    format_sql: true
+    query.substitutions: true
+```
+
+This should turn on query logging. We can see what MariaDB query is composed by Hibernate, every time we use JPA abstractions to fetch data from our database.
+
+Visit http://localhost:8080/users in your web browser again, and watch the console in IntelliJ.
+
+You should see the following query printed:
+
+```sql
+select
+    user0_.username as username1_0_ 
+from
+    users user0_
+```
+
+This is the SQL that Hibernate generated when we invoked our JPA repository's `userRepository.findAll()`.
+
+## JPQL
+
+IntelliJ Ultimate enables you to interactively write JPQL queries. This is done in the JPA Console, accessible via the Persistence toolwindow. But we first need to configure how IntelliJ and Hibernate will connect to our database.
+
+IntelliJ's JPA Console is configured via Run Configurations, rather than `application.yml` (which is a Spring Boot concept). So, we'll need to ensure that a Run Configuration exists which contains all the information needed to connect to our database.
+
+Duplicate your "Main" Run Configuration.  
+Replace the VM options with:
+
+```bash
+-Dhibernate.dialect=org.hibernate.dialect.MariaDB103Dialect
+```
+
+Press OK to save this.
+
+Open the Database toolwindow.  
+Duplicate your `@localhost` Data Source. Write `friendface` into the field "Database", and name this Data Source `friendface@localhost`.
+
+Open the Persistence toolwindow.  
+Right-click `friendface-web`. Choose 'Assign Data Sources...'. Assign `friendface@localhost` to `entityManagerFactory`.
+Expand `friendface-web`. Click `entityManagerFactory`. Click the "QL" icon, open a JPA Console with the "Persistence" Run Configuration.
+
+Run this query:
+
+```sql
+select u from User u
+```
+
+You should see two records returned (frodo and sam).
