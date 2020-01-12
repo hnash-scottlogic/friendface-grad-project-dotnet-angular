@@ -312,7 +312,8 @@ When importing: prefer `javax.persistence` packages over `org.hibernate`, becaus
 
 We use `@Table` to specify which database table this class maps to.
 
-Likewise, we've mapped the property `username` to the database column of the same name.
+Likewise, we've used `@Column` to map the property `username` to the database column of the same name.  
+We used `@Id` also, to tell Hibernate that the database's `username` column is a primary key.
 
 We're also relying on JavaBeans conventions (no-args public constructor, all properties publicly accessible).
 
@@ -331,7 +332,7 @@ public interface UserRepository extends JpaRepository<User, String> {
 }
 ```
 
-The generic bounds need to be an entity (User) and the type of its primary key (in our case, the primary key is `username`, a String).
+The generic bounds need to be an entity (`User`) and the type of its primary key (in our case, the primary key is `username`, a `String`).
 
 At runtime: Spring Data JPA will discover this interface, and will automatically generate an implementation of it for us, and register that implementation into Spring's IoC container (so we'll be able to inject a UserRepository wherever one is needed).
 
@@ -414,30 +415,35 @@ This is the SQL that Hibernate generated when we invoked our JPA repository's `u
 
 ## JPQL
 
-IntelliJ Ultimate enables you to interactively write JPQL queries. This is done in the JPA Console, accessible via the Persistence toolwindow. But we first need to configure how IntelliJ and Hibernate will connect to our database.
+IntelliJ Ultimate enables you to interactively write JPQL queries. This is extremely helpful when trying to design a complex query. Instead of guessing and redeploying our whole application: we can take advantage of IntelliJ's auto-completion.
 
-IntelliJ's JPA Console is configured via Run Configurations, rather than `application.yml` (which is a Spring Boot concept). So, we'll need to ensure that a Run Configuration exists which contains all the information needed to connect to our database.
+### Create a `friendface@localhost` Data Source
 
-Duplicate your "Main" Run Configuration.  
-Replace the VM options with:
-
-```bash
--Dhibernate.dialect=org.hibernate.dialect.MariaDB103Dialect
-```
-
-Press OK to save this.
+First we'll need a new Data Source. We want one that defaults to using the `friendface` schema (our current Data Source does not select any particular schema when we connect).
 
 Open the Database toolwindow.  
 Duplicate your `@localhost` Data Source. Write `friendface` into the field "Database", and name this Data Source `friendface@localhost`.
 
+### Assign the Data Source to a persistence unit
+
+Let's assign our new Data Source to our persistence unit:  
 Open the Persistence toolwindow.  
 Right-click `friendface-web`. Choose 'Assign Data Sources...'. Assign `friendface@localhost` to `entityManagerFactory`.
-Expand `friendface-web`. Click `entityManagerFactory`. Click the "QL" icon, open a JPA Console with the "Persistence" Run Configuration.
 
-Run this query:
+### Open the JPA Console
+
+We're configured. Let's open a JPA Console:
+Expand `friendface-web`. Click `entityManagerFactory`. Click the "QL" icon, open a JPA Console with `<empty>` Run Configuration.
+
+### Run a JPQL query
+
+Type this query into the JPA Console:
 
 ```sql
 select u from User u
 ```
 
+Press Ctrl Enter to submit the query.
+
 You should see two records returned (frodo and sam).
+
