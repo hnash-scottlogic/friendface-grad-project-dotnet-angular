@@ -138,16 +138,14 @@ The Java Base Libraries don't provide any _nice_ way to do this. So we need to b
 
 ### Install `org.reflections:reflections`
 
-Add this inside the `<build/>` node of `annotations/pom.xml`:
+Add this dependency to the `<dependencies/>` node of `annotations/pom.xml`:
 
 ```xml
-  <dependencies>
     <dependency>
       <groupId>org.reflections</groupId>
       <artifactId>reflections</artifactId>
       <version>0.9.11</version>
     </dependency>
-  </dependencies>
 ```
 
 This is a library made by Google, called Reflections. Generally, 'reflection' refers to when a program looks at itself. This is a type of metaprogramming. Java provides some reflective powers in the Java Base Libraries, and this library gives us a bit more.
