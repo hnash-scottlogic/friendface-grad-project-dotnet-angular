@@ -20,8 +20,8 @@ The first part of this exercise is to revisit some java & maven principles to se
 - Read through the content in [annotations](annotations.md)
   - Note we intend to run this task through as a worked through group session since you won't need to use the code written in this section for your API
 - Follow the tutorial for [spring](spring.md)
-- Follow the tutorial for [spring data](spring-data.md) ???
-- Set up swagger on your API by following this [online tutorial]() ???
+- Follow the tutorial for [spring data](spring-data.md)
+- Set up swagger on your API by following this [online tutorial](https://www.baeldung.com/swagger-2-documentation-for-spring-rest-api)
   - Note swagger and swagger ui provide you with an auto-generated ui for interacting with your API code. It is a useful tool for visualising what your code exposes and for directly calling the api methods from a web browser
 
 ### Tasks
