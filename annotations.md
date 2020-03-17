@@ -144,7 +144,7 @@ Add this dependency to the `<dependencies/>` node of `annotations/pom.xml`:
     <dependency>
       <groupId>org.reflections</groupId>
       <artifactId>reflections</artifactId>
-      <version>0.9.11</version>
+      <version>0.9.12</version>
     </dependency>
 ```
 
@@ -152,7 +152,7 @@ This is a library made by Google, called Reflections. Generally, 'reflection' re
 
 You could lift the version number into the `<dependencyManagement/>` section of the root `pom.xml`, but I'd not bother in this case since it's an obscure enough dependency that no other project will need it.
 
-Why version 0.9.11? Check search.maven.org to see if there's anything newer. https://search.maven.org/search?q=g:org.reflections%20AND%20a:reflections
+Why version 0.9.12? Check search.maven.org to see if there's anything newer. https://search.maven.org/search?q=g:org.reflections%20AND%20a:reflections
 
 If IntelliJ presents a dialog "Maven projects need to be imported", click "Import Changes", to tell IntelliJ to renew its understanding of your Maven project.
 
@@ -193,8 +193,8 @@ import java.util.Set;
 @Deprecated
 public class Main {
   public static void main (String[] args) {
-    final var reflections = new Reflections("com.scottlogic");
-    final Set<Class<?>> deprecatedClasses = reflections.getTypesAnnotatedWith(Deprecated.class);
+    final var reflections = new Reflections("com.scottlogic", new TypeAnnotationsScanner());
+    final Set<Class<?>> deprecatedClasses = reflections.getTypesAnnotatedWith(Deprecated.class, true);
     System.out.printf("Deprecated classes: %s\n", deprecatedClasses);
   }
 }
