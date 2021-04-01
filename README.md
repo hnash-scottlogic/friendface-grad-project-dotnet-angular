@@ -23,6 +23,7 @@ The first part of this exercise is to revisit some java & maven principles to se
 - Follow the tutorial for [spring data](spring-data.md)
 - Set up swagger on your API by following this [online tutorial](https://www.baeldung.com/swagger-2-documentation-for-spring-rest-api)
   - Note swagger and swagger ui provide you with an auto-generated ui for interacting with your API code. It is a useful tool for visualising what your code exposes and for directly calling the api methods from a web browser
+  - Note all of the `io.springfox` dependencies should be as up to date as possible, the versions given in the guide can cause the compilation error `BeanDefinitionStoreException` and so a minimum version of `3.0.0` is suggested
 
 ### Tasks
 
