@@ -4,7 +4,7 @@
 
 Create a Spring API which communicates between a frontend client and database storage.
 
-### Skills
+### Taught Skills
 
 - Fundamentals of HTTP-based REST API
 - Introduction to Spring
@@ -17,8 +17,6 @@ Create a Spring API which communicates between a frontend client and database st
 The first part of this exercise is to revisit some java & maven principles to set up your development environment and project structure for a Spring API.
 
 - Follow the tutorial for setting up the project through [maven](maven.md)
-- Read through the content in [annotations](annotations.md)
-  - Note we intend to run this task through as a worked through group session since you won't need to use the code written in this section for your API
 - Follow the tutorial for [spring](spring.md)
 - Follow the tutorial for [spring data](spring-data.md)
 - Set up swagger on your API by following this [online tutorial](https://www.baeldung.com/swagger-2-documentation-for-spring-rest-api)
@@ -43,3 +41,8 @@ With regards to testing you should fully unit test _all code in the "service" la
 - Asynchronously post new user posts from the front end to the database and have them appear on the screen
   - You will need a new controller method, service method & repository method for `POST`ing new user posts back to the database. You will also want to refresh the feed list so we can see the new post at the top of the listing
 - Adjust the get methods above to show a specific number of posts from the database according to a drop-down value in the UI (10, 25, 50). Allow the user to specify the sort method for these user posts
+
+
+### Extension Tasks
+- Read through the content in [annotations](annotations.md)
+  - Note we intend to run this task through as a worked through group session since you won't need to use the code written in this section for your API
