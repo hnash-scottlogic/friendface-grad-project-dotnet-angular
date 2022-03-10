@@ -45,4 +45,5 @@ With regards to testing you should fully unit test _all code in the "service" la
 
 ### Extension Tasks
 - Read through the content in [annotations](annotations.md)
-  - Note we intend to run this task through as a worked through group session since you won't need to use the code written in this section for your API
+  - Note we intend to run this task as a worked through group session, since you won't need to use the code written in this section for your API
+
