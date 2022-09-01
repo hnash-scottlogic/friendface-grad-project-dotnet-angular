@@ -94,13 +94,13 @@ You now have most of the knowledge you need to complete this part of the project
 
 Here is a list of the Acceptance Criteria - things that must be met before you can put down react and move onto API work:
 * Add basically everything that you had in the [friendface-html-grad-project](https://github.com/ScottLogic/friendface-html-grad-project). Some of this can be copied across but must be written in React.
-  * Create post input fields (part 20 + 21 of the tutorial covers forms. Remember to use Redux for state management!)
-  * Add UI validation to fields
-  * Add a sort button (you don't need to add functionality as this will be handled by the backend)
-  * Add a filter button (you don't need to add functionality as this will be handled by the backend)
-  * Add a like button
-* Components are written as functions
-* Redux is used as your state store
+  * Create post input fields (part 20 + 21 of the tutorial covers forms. Remember to use Redux for state management!).
+  * Add UI validation to fields.
+  * Add a sort button (you don't need to add functionality as this will be handled by the backend).
+  * Add a filter button (you don't need to add functionality as this will be handled by the backend).
+  * Add a like button.
+* Components are written as functions.
+* Redux is used as your state store.
 * The UI must be able to call out to your backend. Use the `useEffect` hook to do this.
   * Part 27, 28 and 30 of the tutorial show you how to do this with a mock backend. We can switch this to your real backend in the next task.
 
