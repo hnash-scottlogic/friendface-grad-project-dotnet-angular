@@ -92,7 +92,7 @@ Tutorial found [here](https://www.youtube.com/watch?v=w7ejDZ8SWv8), same one as 
 
 You now have most of the knowledge you need to complete this part of the project. The steps in this task will be mostly up to you as developers. We'd recommend watching the rest of the tutorial where you take or leave the functionality that you want. You will have to manage branching strategies, when to make a PR etc. yourselves.
 
-Here is a list of the Acceptance Criteria - things that must be met before you can put down react and move onto API work:
+Here is a list of the Acceptance Criteria - things that must be met before you can put down React and move onto API work:
 * Add basically everything that you had in the [friendface-html-grad-project](https://github.com/ScottLogic/friendface-html-grad-project). Some of this can be copied across but must be written in React.
   * Create post input fields (part 20 + 21 of the tutorial covers forms. Remember to use Redux for state management!).
   * Add UI validation to fields.
