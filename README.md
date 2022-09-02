@@ -15,12 +15,12 @@ Create a Spring API which communicates between a frontend client and database st
 
 ## Tasks
 
-### Task 1 - React + Redux
+### Task 1 - [React](https://reactjs.org/) + [Redux](https://redux.js.org/)
 This first task will involve recreating the frontend you did as part of [friendface-html-grad-project](https://github.com/ScottLogic/friendface-html-grad-project) in React and Redux.
 
 Check out the broken-down task list [here](react.md).
 
-#### Task 2 - Spring, Maven & Swagger
+#### Task 2 - [Spring](https://spring.io/), [Maven](https://maven.apache.org/) & [Swagger](https://swagger.io/)
 
 The first part of this exercise is to revisit some Java & Maven principles to set up your development environment and project structure for a Spring API.
 
