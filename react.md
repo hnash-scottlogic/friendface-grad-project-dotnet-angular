@@ -4,7 +4,7 @@ The first task will be to implement your FriendFace UI from the [first project](
 
 > Things to note:
 > - We'd recommend doing 1 PR per main task below.
-> - We want to be committing components using React’s _functional_ style as opposed to React’s _component_ style. The tutorial mainly follows the functional style but feel free to experiment with the other style.
+> - We want to be committing components using React’s _functional_ style as opposed to React’s _class_ style. The tutorial mainly follows the functional style but feel free to experiment with the other style.
 
 ### Task 1 - React JS Crash Course - Skeleton + Header 
 Tutorial found [here](https://www.youtube.com/watch?v=w7ejDZ8SWv8).
