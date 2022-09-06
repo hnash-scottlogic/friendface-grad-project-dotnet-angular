@@ -48,9 +48,7 @@ In this step, we will create a new component and add a submit button.
    2. Instead of using a global state in the App like the instructor does, put this PR up and move onto the next step - Redux.
 
 ### Task 3 - Redux React Tutorial - State Management
-Tutorial found [here](https://www.youtube.com/watch?v=k68j9xlbHHk).
-
-Tutorial Link: https://www.youtube.com/watch?v=w7ejDZ8SWv8
+Redux tutorial found [here](https://www.youtube.com/watch?v=k68j9xlbHHk).
 
 In this task we will add a state store using redux.
 
