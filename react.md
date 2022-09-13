@@ -85,7 +85,7 @@ In this task we will add a state store using redux.
 8. Feel free to watch the rest of the tutorial to see how to add multiple reducers.
 
 
-## Task 4 - React JS Crash Course - 
+## Task 4 - React JS Crash Course
 Tutorial found [here](https://www.youtube.com/watch?v=w7ejDZ8SWv8), same one as Task 1 and 2.
 
 You now have most of the knowledge you need to complete this part of the project. The steps in this task will be mostly up to you as developers. We'd recommend watching the rest of the tutorial where you take or leave the functionality that you want. You will have to manage branching strategies, when to make a PR etc. yourselves.
