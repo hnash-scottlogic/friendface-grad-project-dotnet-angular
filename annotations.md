@@ -192,11 +192,11 @@ import java.util.Set;
 
 @Deprecated
 public class Main {
-    public static void main (String[] args) {
-        final var reflections = new Reflections("com.scottlogic");
-        final Set<Class<?>> deprecatedClasses = reflections.get(TypesAnnotated.with(Deprecated.class).asClass());
-        System.out.printf("Deprecated classes: %s%n", deprecatedClasses);
-    }
+  public static void main (String[] args) {
+    final var reflections = new Reflections("com.scottlogic");
+    final Set<Class<?>> deprecatedClasses = reflections.get(TypesAnnotated.with(Deprecated.class).asClass());
+    System.out.printf("Deprecated classes: %s%n", deprecatedClasses);
+  }
 }
 ```
 
