@@ -73,7 +73,7 @@ In this task we will add a state store using redux. You may want to consider usi
          ]
       }
       ```
-   2. Create an `addPost` reducer that will `push()` an `action.payload()` (a post) to your list state. It is generally not advised to mutate (modify in-place) data stored in the state. Therefore, you will need to make a copy of the data in the state first - you may find the spread operator useful for this.
+   2. Create an `addPost` reducer that will `push()` an `action.payload()` (a post) to your list state. It is generally not advised to mutate (modify in-place) data stored in the state. Therefore, you will need to make a copy of the data in the state first - you may find the [spread operator](https://www.w3schools.com/react/react_es6_spread.asp) useful for this.
    3. Import your reducer to your Posts component.
 6. Watch part 7:
    1. Import the `useSelector` hook.
