@@ -22,7 +22,7 @@ Check out the broken-down task list [here](react.md).
 
 ### Task 2 - [Spring](https://spring.io/), [Maven](https://maven.apache.org/) & [Swagger](https://swagger.io/)
 
-The first part of this exercise is to revisit some Java & Maven principles to set up your development environment and project structure for a Spring API.
+The second task is to revisit some Java & Maven principles to set up your development environment and project structure for a Spring API.
 
 - Follow the tutorial for setting up the project through [Maven](maven.md).
 - Follow the tutorial for [Spring](spring.md).
@@ -37,7 +37,7 @@ The overall goal here is to get a full stack social network application working.
 
 Revisit your React application from task 1. This should be a good starting point to hook up to your new API.
 
-With regards to testing you should fully unit test _all code in the "service" layer of code_. This is what we consider to be business logic and where any calculation or logic should live. We can consider the "repository" layer (database access) as not necessary to unit test since we will likely be using a framework for this. Tests for the "controller" layer will likely be for validation and checking that the service is called correctly.
+With regards to testing, you should fully unit test _all code in the "service" layer of code_. This is what we consider to be business logic and where any calculation or logic should live. We can consider the "repository" layer (database access) as not necessary to unit test since we will likely be using a framework for this. Tests for the "controller" layer will likely be for validation and checking that the service is called correctly.
 
 - Load all user posts in the database to the front end:
   - Create a table in the database to store user posts. This table should have a foreign key to the existing `users` table.
@@ -64,6 +64,7 @@ The extension tasks below can be quite lengthy and with you going on grad projec
   - Use a component library (like [materialUI](https://mui.com/)) to jazz up your buttons, fields, navBars etc.
   - Create your own components that do awesome things.
 - Explore automated/performance testing frameworks:
+  - Add UI tests.
   - Add integration tests.
   - Add end-to-end tests.
   - Check out [Gherkin/Cucumber](https://cucumber.io/docs/gherkin/).

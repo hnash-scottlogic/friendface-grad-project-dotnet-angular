@@ -4,7 +4,7 @@ The first task will be to implement your FriendFace UI from the [first project](
 
 > Things to note:
 > - We'd recommend doing 1 PR per main task below.
-> - We want to be committing components using React’s _functional_ style as opposed to React’s _component_ style. The tutorial mainly follows the functional style but feel free to experiment with the other style.
+> - We want to be committing components using React’s _functional_ style as opposed to React’s _class_ style. The tutorial mainly follows the functional style but feel free to experiment with the other style.
 
 ### Task 1 - React JS Crash Course - Skeleton + Header 
 Tutorial found [here](https://www.youtube.com/watch?v=w7ejDZ8SWv8).
@@ -41,7 +41,7 @@ In this step, we will create a new component and add a submit button.
 3. Watch part 12 + 13:
    1. Create a new component, as the instructor does, but call it `Posts` instead. This will contain the posts that you've made.
    2. Add a list of dummy Post objects with all the values it needs (id, author, date, etc.).
-   3. Add the Posts component to your `App`
+   3. Add the Posts component to your `App`.
    4. In Posts, map through your dummy posts adding the fields to the screen. Style as preferred.
 4. Watch part 14 + 15:
    1. Change the dummy posts to use your first hook - `useState`.
@@ -50,9 +50,7 @@ In this step, we will create a new component and add a submit button.
 ### Task 3 - Redux React Tutorial - State Management
 Tutorial found [here](https://www.youtube.com/watch?v=k68j9xlbHHk).
 
-Tutorial Link: https://www.youtube.com/watch?v=w7ejDZ8SWv8
-
-In this task we will add a state store using redux.
+In this task we will add a state store using redux. You may want to consider using the Redux DevTools extension for Google Chrome.
 
 1. Watch part 1 and 2 - Intro + What is State Management?
 2. Watch part 3:
@@ -61,8 +59,8 @@ In this task we will add a state store using redux.
    3. Install redux-toolkit.
 3. Watch part 4. You've already done this bit but nice to follow what’s going on.
 4. Watch part 5:
-   1. Create your store, containing an empty reducer.
-   2. Wrap your App in a provider that references your store.
+   1. Create a new folder called 'store'. Within this folder, create your store in a file called 'store.js'. Add an empty reducer to the store.
+   2. Import your store to app.js. Wrap your App in a provider that references your store.
    3. Understand what a reducer is.
    4. Create a folder called features and add a `postsSlice.js` file.
 5. Watch part 6:
@@ -75,7 +73,7 @@ In this task we will add a state store using redux.
          ]
       }
       ```
-   2. Create an `addPost` reducer that will `push()` an `action.payload()` (a post) to your list state.
+   2. Create an `addPost` reducer that will `push()` an `action.payload()` (a post) to your list state. It is generally not advised to mutate (modify in-place) data stored in the state. Therefore, you will need to make a copy of the data in the state first - you may find the [spread operator](https://www.w3schools.com/react/react_es6_spread.asp) useful for this.
    3. Import your reducer to your Posts component.
 6. Watch part 7:
    1. Import the `useSelector` hook.
@@ -83,11 +81,11 @@ In this task we will add a state store using redux.
    3. Update your `initialState` in your redux slice to be an empty list.
 7. Watch part 8:
    1. Import `useDispatch` and `addPost` in your component that creates a post.
-   2. Set up your submit button to dispatch a dummy post to your store.
+   2. Set up your submit button to dispatch a dummy post to your store. Do not expect the page to be updated to display the post yet - this will be implemented in task 4.
 8. Feel free to watch the rest of the tutorial to see how to add multiple reducers.
 
 
-## Task 4 - React JS Crash Course - 
+## Task 4 - React JS Crash Course
 Tutorial found [here](https://www.youtube.com/watch?v=w7ejDZ8SWv8), same one as Task 1 and 2.
 
 You now have most of the knowledge you need to complete this part of the project. The steps in this task will be mostly up to you as developers. We'd recommend watching the rest of the tutorial where you take or leave the functionality that you want. You will have to manage branching strategies, when to make a PR etc. yourselves.
@@ -102,7 +100,7 @@ Here is a list of the Acceptance Criteria - things that must be met before you c
 * Components are written as functions.
 * Redux is used as your state store.
 * The UI must be able to call out to your backend. Use the `useEffect` hook to do this.
-  * Part 27, 28 and 30 of the tutorial show you how to do this with a mock backend. We can switch this to your real backend in the next task.
+  * Part 27, 28 and 30 of the tutorial show you how to do this with a mock backend. We can switch this to your real backend in the next task. It may be useful to look at the [JS Async](https://www.w3schools.com/js/js_callback.asp) pages on W3schools for this.
 
 We've added a list of some steps that will be nice, but not essential, to add:
 1. Part 16 - Create a post component to tidy your posts code, passing the post in as a prop.

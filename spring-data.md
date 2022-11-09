@@ -23,7 +23,7 @@ If you're given an opportunity: set the default charset to `utf8mb4` (so that yo
 
 ### Run MariaDB
 
-Press Windows R to open Windows' "Run" dialog. Type in `services.msc`, and search for the service named "MySQL". Start it if it's not already running.
+Press Windows R to open Windows' "Run" dialog. Type in `services.msc`, and search for the service named "MariaDB". Start it if it's not already running.
 
 If you did not install MariaDB as a service, the other way to start it up is as follows:
 

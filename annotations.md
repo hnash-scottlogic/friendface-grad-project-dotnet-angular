@@ -193,9 +193,9 @@ import java.util.Set;
 @Deprecated
 public class Main {
   public static void main (String[] args) {
-    final var reflections = new Reflections("com.scottlogic", new TypeAnnotationsScanner());
-    final Set<Class<?>> deprecatedClasses = reflections.getTypesAnnotatedWith(Deprecated.class, true);
-    System.out.printf("Deprecated classes: %s\n", deprecatedClasses);
+    final var reflections = new Reflections("com.scottlogic");
+    final Set<Class<?>> deprecatedClasses = reflections.get(TypesAnnotated.with(Deprecated.class).asClass());
+    System.out.printf("Deprecated classes: %s%n", deprecatedClasses);
   }
 }
 ```
@@ -264,7 +264,7 @@ As before, we can find every class that's annotated with Component like so:
 
 ```java
 final var reflections = new Reflections("com.scottlogic");
-final Set<Class<?>> annotatedClasses = reflections.getTypesAnnotatedWith(Component.class);
+final Set<Class<?>> annotatedClasses = reflections.get(SubTypes.of(TypesAnnotated.with(Component.class)).asClass());;
 for (Class<?> annotatedClass : annotatedClasses) {
   // we are now looping through every class that was found
 }
