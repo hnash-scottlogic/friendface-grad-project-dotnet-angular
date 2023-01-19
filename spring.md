@@ -94,11 +94,7 @@ IntelliJ IDEA Ultimate Edition provides a lot of intelligence that helps us navi
 
 If you can get it for free (by virtue of being a recently-graduated student), now would be a good time to do so. Or if there's an Early Access Program running, you can get a free trial for a beta release (without losing the ability to download more trials in future).
 
-Otherwise, download a trial of [IntelliJ IDEA Ultimate](https://www.jetbrains.com/idea/download/#section=windows) (and hope that nobody else who's used your computer had the same idea).
-
 ## Get your Spring project to Hello World
-
-In the "annotations" exercise, you experimented with the programming style that Spring encourages.
 
 The Spring Framework includes a number of modules. We will rely on "Spring Boot" to _automatically discover features_ that we've loaded into our Java runtime.
 
@@ -122,6 +118,10 @@ Make a file `Application.java`, in the package `com.scottlogic.grad_training.fri
 ```java
 @SpringBootApplication
 public class Application {
+    
+  public static void main(String[] args) {
+    SpringApplication.run(Application.class);
+  }
 }
 ```
 
@@ -130,20 +130,6 @@ This annotation means:
 - this class may declare components
 - enable auto-configuration
 - search the other classes for components
-
-This isn't enough to start our application. We need to tell Spring to look at the class.
-
-Make a file `Main.java`:
-
-```java
-public class Main {
-  public static void main(String[] args) {
-    SpringApplication.run(Application.class);
-  }
-}
-```
-
-We've told Spring to look at our `Application` class, and it will decide how to setup our application based on what it sees there.
 
 ### Accept a web request
 
@@ -164,7 +150,7 @@ public class GreetingController {
 
 The `RestController` annotation is itself annotated with `@Component`, so Spring should be able to discover this class during its component scan.
 
-Run your application, using the main method in `Main`.
+Run your application, using the main method in `Application`.
 
 By default, Spring Web binds to port 8080 of all your IP addresses.  
 So your server should be accessible via `localhost:8080`.
@@ -286,6 +272,8 @@ curl 'http://localhost:8080/greetings/welcome' \
 
 We'll need to run this curl command. It sends an HTTP POST request, with a JSON payload.
 
+You may eventually use Postman to manage and save these requests. It is useful to get familiar with cUrl beforehand.
+
 ### Installing curl
 
 `curl` is a UNIX utility that lets us send HTTP requests. We don't have `curl` installed by default. In fact, the default `cmd` shell on Windows doesn't support single-quoted strings, which it difficult to compose JSON arguments.
@@ -293,6 +281,8 @@ We'll need to run this curl command. It sends an HTTP POST request, with a JSON 
 Now would be a good time to install a UNIX environment. Ideally [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10), otherwise Git for Windows: https://gitforwindows.org/
 
 Git for Windows provides a good shell but only a basic terminal. I recommend [Microsoft Terminal](https://www.microsoft.com/en-us/p/windows-terminal-preview/9n0dx20hk701?activetab=pivot:overviewtab). You will need to upgrade Windows for this (use the installer in "System Requirements"), but it's worth it. Otherwise, [Cmder](https://cmder.net/) is a popular terminal.
+
+
 
 ### Once curl is installed
 

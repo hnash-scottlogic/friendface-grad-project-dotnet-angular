@@ -57,7 +57,7 @@ If IntelliJ presents a dialog "Maven projects need to be imported", click "Impor
 
 The empty project is fun, but hold onto your seats — we're about to put another empty project inside it.
 
-Let's make a module "annotations" (this will house your next Java exercise):
+Let's make a module "annotations" (this will house a future Java exercise):
 
 ```
 grad-training
@@ -102,7 +102,7 @@ This should hide this Maven module's build output from git.
 
 #### Update the parent project
 
-We need to setup the parent-child relationship in `pom.xml` (the root pom) too.
+We need to setup the parent-child relationship in `pom.xml` (the root pom) too. Maven may automatically do this, but it's good to check it's there.
 
 Add this inside the root pom's `<project/>` node:
 
@@ -271,7 +271,7 @@ Modify the root `pom.xml`; add this inside the `/project/build/pluginManagement/
         </plugin>
 ```
 
-This configures Maven's (Java) compiler, such that this Maven project targets JDK 11, the latest LTS release (and therefore the newest version that our customers would comfortable using).
+This configures Maven's (Java) compiler, such that this Maven project targets JDK 11, the latest LTS release (and therefore the newest version that our customers would be comfortable using).
 
 Click "Import Changes" if IntelliJ prompts you, and it will update the Java language level in each IntelliJ modules to match that in the Maven project that it tracks.
 
@@ -338,4 +338,4 @@ It's good to disentangle "which parts are Maven" versus "which parts are Intelli
 
 ## Next
 
-You've made an empty Maven project "annotations": now begin the "annotations" exercise, and we'll add some Java code into it.
+You've completed the Maven task! Make a PR with what you have achieved. Leave the annotations module in as you may need it for an extension task.
