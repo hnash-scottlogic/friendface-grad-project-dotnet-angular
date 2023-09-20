@@ -48,7 +48,7 @@ In this step, we will create a new component and add a submit button.
    2. Instead of using a global state in the App like the instructor does, put this PR up and move onto the next step - Redux.
 
 ### Task 3 - Redux React Tutorial - State Management
-Tutorial found [here](https://www.youtube.com/watch?v=k68j9xlbHHk).
+Tutorial found [here](https://www.youtube.com/watch?v=k68j9xlbHHk) (This tutorial uses `redux-toolkit` which allows us to get away with things that aren't best practice, we will try and promote best practice in these tasks where possible).
 
 In this task we will add a state store using redux. You may want to consider using the Redux DevTools extension for Google Chrome.
 
@@ -73,7 +73,7 @@ In this task we will add a state store using redux. You may want to consider usi
          ]
       }
       ```
-   2. Create an `addPost` reducer that will `push()` an `action.payload()` (a post) to your list state. It is generally not advised to mutate (modify in-place) data stored in the state. Therefore, you will need to make a copy of the data in the state first - you may find the [spread operator](https://www.w3schools.com/react/react_es6_spread.asp) useful for this.
+   2. Create an `addPost` reducer that will add the `action.payload` (a post) to your list state. Redux reducers don't allow mutatation (modify in-place) of the input state (i.e. the data stored in the state), however the tutorial does mutate this state (which is enabled by `redux-toolkit` magic). We suggest you instead don't mutate this data so you can follow best practice; to do this you can `return` a new state that is a copy of the data in the old state with the required adjustments - you may find the [spread operator](https://www.w3schools.com/react/react_es6_spread.asp) useful for this.
    3. Import your reducer to your Posts component.
 6. Watch part 7:
    1. Import the `useSelector` hook.
