@@ -68,3 +68,7 @@ The extension tasks below can be quite lengthy and with you going on grad projec
   - Add end-to-end tests.
   - Check out [Gherkin/Cucumber](https://cucumber.io/docs/gherkin/).
   - Check out a performance testing tool (e.g. [Gatling](https://gatling.io/))
+- Add error handling to the UI
+  - Show an alert to tell the user that something went wrong
+  - Turn that alert into a custom-styled modal
+  - Add a mailto link so the user can send you abuse when your site doesn't work
