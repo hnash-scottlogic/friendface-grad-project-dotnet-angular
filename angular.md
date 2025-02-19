@@ -1,15 +1,17 @@
-# React
+# Angular
 
-The first task will be to implement your FriendFace UI from the [first project](https://github.com/ScottLogic/friendface-html-grad-project) in React.
+The first task will be to implement your FriendFace UI from the [first project](https://github.com/ScottLogic/friendface-html-grad-project) in Angular.
 
 > Things to note:
 > - We'd recommend doing 1 PR per main task below.
-> - We want to be committing components using React’s _functional_ style as opposed to React’s _class_ style. The tutorial mainly follows the functional style but feel free to experiment with the other style.
+> - We're using modern Angular, sometimes called Angular 2, not the earlier AngularJS.
 
-### Task 1 - React JS Crash Course - Skeleton + Header 
-Tutorial found [here](https://www.youtube.com/watch?v=w7ejDZ8SWv8).
+### Task 1 - Angular Crash Course - Skeleton + Header 
+Tutorial found [here](https://v18.angular.dev/tutorials/first-app).
 
-The first step is to familiarise yourself with React. The result will be creating the skeleton app with a styled header. Follow the tutorial, recreating the steps on your machine to learn about the features and structure of the React framework.
+Note this is *not* the most recent Angular version but uses structural directives (as opposed to control flows - *ngFor vs @for ) which are very likely to be encountered when working with client code. (NOT DONE HERE)
+
+The first step is to familiarise yourself with Angular. The result will be creating the skeleton app with a styled header. Follow the tutorial, recreating the steps on your machine to learn about the features and structure of the Angular framework.
 
 > Note: don’t follow too closely (only commit code that is relevant to the FriendFace UI). We’re not creating a Task Tracker app here.
 
