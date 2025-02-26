@@ -11,15 +11,32 @@ Tutorial found [here](https://v18.angular.dev/tutorials/first-app).
 
 This is the tutorial for Angular v18. This is not the latest version, but later versions have brought in some fairly major changes which are yet to be widely adopted by the code you're likely to see on our client projects! (e.g. use of control flow in templates like `@for` instead of structural directives like `*ngFor`).
 
-Note this is *not* the most recent Angular version but uses structural directives (as opposed to control flows - *ngFor vs @for ) which are very likely to be encountered when working with client code. (NOT DONE HERE)
-
 The first step is to familiarise yourself with Angular.
-WHAT IS THE RESULT
+// TODO: WHAT IS THE RESULT
 The result will be creating the skeleton app with a styled header. Follow the tutorial, recreating the steps on your machine to learn about the features and structure of the Angular framework.
 
-> Note: don’t follow too closely (only commit code that is relevant to the FriendFace UI). We’re not creating a housing search app here.
-
+// TODO: make link to installation stuff clear? navigation on Angular tutorial is confusing
 1. Make sure you have installed Visual Studio Code and Node.js v20 from the Company Portal.
+// TODO: install CLI/brief explain what CLI means
+
+Angular 17 set up instructions: https://v17.angular.io/tutorial/tour-of-heroes/toh-pt0 (too much?)
+
+// ng new
+
+// create skeleton app component & home component, with styled child header component (FriendFace)
+
+// make your JS post type into a lovely interface p.4
+
+// create a single post component - with dynamic values - p.7
+// make something to render posts - ngFor, p.8 of tutorial
+// add service to provide static posts - tutorial p.9
+// p 10 is routing - this is worth grads seeing
+// make form to add a post p.12
+// mock server with json-server p.14
+
+// later, full-stack section: hook server up to own API 
+
+
 2. Watch part 2:
    1. Use the `create-react-app tool` to create a React project called `friendface-ui` in the root of this repo.
    2. Install the React Developer Tools.
@@ -36,7 +53,7 @@ The result will be creating the skeleton app with a styled header. Follow the tu
 7. Watch part 7 and 8 - have a play around with props, default props and propTypes and add to your `Header`.
 8. Watch part 9 - Style your Header as you see fit using index.css.
 
-### Task 2 - React JS Crash Course - Buttons + Events
+### Task 2 - Buttons + Events
 In this step, we will create a new component and add a submit button.
 
 1. Watch part 10:
@@ -111,6 +128,6 @@ Here is a list of the Acceptance Criteria - things that must be met before you c
 We've added a list of some steps that will be nice, but not essential, to add:
 1. Part 16 - Create a post component to tidy your posts code, passing the post in as a prop.
 2. Part 17 - Play around with icons.
-3. Part 19 - Add a message if there are no posts (conditional components).
-4. Part 32 - Add Routing if you're using multiple pages.
+3. Part 19 - Add a message if there are no posts (ngIf)
+4. Part 32 - Add another page - about?
 5. Update the Favicon to something more relevant to your app.
