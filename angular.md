@@ -9,13 +9,17 @@ The first task will be to implement your FriendFace UI from the [first project](
 ### Task 1 - Angular Crash Course - Skeleton + Header 
 Tutorial found [here](https://v18.angular.dev/tutorials/first-app).
 
+This is the tutorial for Angular v18. This is not the latest version, but later versions have brought in some fairly major changes which are yet to be widely adopted by the code you're likely to see on our client projects! (e.g. use of control flow in templates like `@for` instead of structural directives like `*ngFor`).
+
 Note this is *not* the most recent Angular version but uses structural directives (as opposed to control flows - *ngFor vs @for ) which are very likely to be encountered when working with client code. (NOT DONE HERE)
 
-The first step is to familiarise yourself with Angular. The result will be creating the skeleton app with a styled header. Follow the tutorial, recreating the steps on your machine to learn about the features and structure of the Angular framework.
+The first step is to familiarise yourself with Angular.
+WHAT IS THE RESULT
+The result will be creating the skeleton app with a styled header. Follow the tutorial, recreating the steps on your machine to learn about the features and structure of the Angular framework.
 
-> Note: don’t follow too closely (only commit code that is relevant to the FriendFace UI). We’re not creating a Task Tracker app here.
+> Note: don’t follow too closely (only commit code that is relevant to the FriendFace UI). We’re not creating a housing search app here.
 
-1. Watch part 1  - Intro and Slides.
+1. Make sure you have installed Visual Studio Code and Node.js v20 from the Company Portal.
 2. Watch part 2:
    1. Use the `create-react-app tool` to create a React project called `friendface-ui` in the root of this repo.
    2. Install the React Developer Tools.
