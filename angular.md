@@ -3,25 +3,71 @@
 The first task will be to implement your FriendFace UI from the [first project](https://github.com/ScottLogic/friendface-html-grad-project) in Angular.
 
 > Things to note:
-> - We'd recommend doing 1 PR per main task below.
-> - We're using modern Angular, sometimes called Angular 2, not the earlier AngularJS.
+> - We'd recommend doing 1 PR per top-level numbered section below.
+> - If you see anything online relating to "AngularJS", that refers to the v1 release of Angular, before the project became maintained by Google. Angular v2 and later (this tutorial was written for Angular v18) was a total redesign, and any information regarding AngularJS should be treated as irrelevant.
 
-### Task 1 - Angular Crash Course - Skeleton + Header 
-Tutorial found [here](https://v18.angular.dev/tutorials/first-app).
+We are going to be following the official tutorial for Angular v18, but re-creating FriendFace instead of the housing portal app suggested by the tutorial.
 
-This is the tutorial for Angular v18. This is not the latest version, but later versions have brought in some fairly major changes which are yet to be widely adopted by the code you're likely to see on our client projects! (e.g. use of control flow in templates like `@for` instead of structural directives like `*ngFor`).
+Note that v18 is not the latest version, but later versions have brought in some fairly major changes which are yet to be widely adopted by the code you're likely to see on our client projects! (e.g. use of control flow in templates like `@for` instead of structural directives like `*ngFor`).
 
-The first step is to familiarise yourself with Angular.
-// TODO: WHAT IS THE RESULT
-The result will be creating the skeleton app with a styled header. Follow the tutorial, recreating the steps on your machine to learn about the features and structure of the Angular framework.
+# Setting up for Angular development
 
-// TODO: make link to installation stuff clear? navigation on Angular tutorial is confusing
-1. Make sure you have installed Visual Studio Code and Node.js v20 from the Company Portal.
-// TODO: install CLI/brief explain what CLI means
+Open up the official Angular tutorial, found [here](https://v18.angular.dev/tutorials/first-app).
 
-Angular 17 set up instructions: https://v17.angular.io/tutorial/tour-of-heroes/toh-pt0 (too much?)
+Scroll to the "Local development environment" section. Let's tick off these requirements:
+1. Angular v18 is compatible with Node.js versions 18, 20 and 22.
+2. Let's install Node.js v20. This is available on the Scott Logic Company Portal. Company Portal is a desktop app which should be installed on your Scott Logic laptop. In the Apps section, install "Node.js 20 LTS".
+3. Open Command Prompt (in any location) and run `npm install -g @angular/cli@18`. Note the `@18` appended onto the command suggested on the tutorial. This tells npm to get the latest available `18.x` version of the `@angular/cli` package.
+4. IDE:
+   1. If it is not already installed, you can install Visual Studio Code from the Company Portal.
+   2. You should install the Angular Language Service in VS Code from the Extensions section.
 
-// ng new
+You now have access to Node.js, which helps to run JavaScript scripts on your local machine, and the Angular CLI. A CLI (Command Line Interface) provides short aliases for useful commands, which can be typed into a command prompt/terminal in order to achieve useful effects. In particular, the Angular CLI allows you to type commands beginning with `ng` in order to set up, manage, and eventually build and run an Angular project.
+
+Clicking the right-arrow `>` from the [tutorial home/setup page](https://v18.angular.dev/tutorials/first-app) takes you to [page 1 of the tutorial proper](https://v18.angular.dev/tutorials/first-app/01-hello-world). Note that the right-arrow is disabled on the latter page - confusingly it doesn't allow you to go directly back to the home page. No big deal, just something to be aware of.
+
+# 1. Hello world
+
+## 1.1 Download the default app
+
+The first page of the tutorial instructs you to download a zip file of a default app. It seems like this is not implemented very well. They instruct you to look for a folder named `first-app` inside the unzipped folder, which doesn't exist.
+
+Instead, we can set up a new app in the way the Angular CLI wants you to. Open a command prompt and run:
+
+`cd C:\Projects`
+
+Followed by:
+
+`ng new`
+
+// TODO we need to get the install location for global npm modules added to users' PATH by default
+
+You will be presented with a series of options. The default options are fine (no to sending usage data, stylesheets as CSS) so you can just press Enter to accept the defaults. The only exception is when you are asked for a project name. Enter `friendface-grad-project`.
+
+This will create a `C:\Projects\friendface-grad-project` folder containing a skeleton Angular app.
+
+Whenever you see the tutorial refer to the `first-app` folder, think of it as meaning this `friendface-grad-project` folder.
+
+In Visual Studio Code, open this folder (File > Open Folder). You may get a prompt asking if you want to open the associated Git repository - accept this.
+
+Note that terminal commands from this point on are best run from within VS Code (go to Terminal > New Terminal if you ever need to bring up a terminal).
+
+## 1.2 Test the default app
+
+Follow the tutorial running `npm install` and `ng serve`.
+
+## 1.3 Review the files in the project
+
+Follow the tutorial. The only difference you might see are:
+
+- `favicon.ico` is in a different place (the `public` folder)
+- there is no `assets` folder
+
+## 1.4 Create `Hello World`
+
+Follow the tutorial. Use the title "FriendFace" instead of "Homes", including inside `app.component.ts`.
+
+At step 4, you are instructed to look for a `template` variable inside the `@Component` decorator of `app.component.ts`. You will instead find a `templateUrl` variable pointing to `app.component.html`. This is a more standard and robust way of specifying the HTML template of an Angular component. Change the contents of the `app.component.html` file to `<h1>Hello world!</h1>` as instructed (delete all of the provided sample content).
 
 // create skeleton app component & home component, with styled child header component (FriendFace)
 
