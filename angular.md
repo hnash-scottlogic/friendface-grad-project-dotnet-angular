@@ -16,13 +16,17 @@ Open up the official Angular tutorial, found [here](https://v18.angular.dev/tuto
 
 Scroll to the "Local development environment" section. Let's tick off these requirements:
 1. Angular v18 is compatible with Node.js versions 18, 20 and 22.
-2. Let's install Node.js v20. This is available on the Scott Logic Company Portal. Company Portal is a desktop app which should be installed on your Scott Logic laptop. In the Apps section, install "Node.js 20 LTS".
+2. Let's install Node.js v22. This is available on the Scott Logic Company Portal. Company Portal is a desktop app which should be installed on your Scott Logic laptop. In the Apps section, install "Node.js 22 LTS".
 3. Open Command Prompt (in any location) and run `npm install -g @angular/cli@18`. Note the `@18` appended onto the command suggested on the tutorial. This tells npm to get the latest available `18.x` version of the `@angular/cli` package.
 4. IDE:
    1. If it is not already installed, you can install Visual Studio Code from the Company Portal.
    2. You should install the Angular Language Service in VS Code from the Extensions section.
 
-You now have access to Node.js, which helps to run JavaScript scripts on your local machine, and the Angular CLI. A CLI (Command Line Interface) provides short aliases for useful commands, which can be typed into a command prompt/terminal in order to achieve useful effects. In particular, the Angular CLI allows you to type commands beginning with `ng` in order to set up, manage, and eventually build and run an Angular project.
+One more thing we need to do. The `@angular/cli` package should have been installed in this folder: `%USERPROFILE%\AppData\Roaming\npm`. We need to add this folder to the Windows environment variable called PATH. When you type commands into a command prompt, Windows searches all the locations in your PATH for a file matching the first word in your command.
+
+Press the Windows key on your keyboard and type in and run "Edit environment variables for your account". In the top pane, highlight the PATH row and click Edit. Add an entry in the table with value `%USERPROFILE%\AppData\Roaming\npm`. Click OK twice to save.
+
+You now have access to Node.js, which helps to run JavaScript scripts on your local machine, and the Angular CLI. A CLI (Command Line Interface) provides short aliases for useful commands. The Angular CLI allows you to set up, manage, and eventually build and run an Angular project. The Angular CLI is a file called `ng.cmd`. Therefore, you call the Angular CLI by typing commands starting with `ng`. The rest of the command is passed as arguments to the script contained within `ng.cmd`.
 
 Clicking the right-arrow `>` from the [tutorial home/setup page](https://v18.angular.dev/tutorials/first-app) takes you to [page 1 of the tutorial proper](https://v18.angular.dev/tutorials/first-app/01-hello-world). Note that the left-arrow is disabled on the latter page - confusingly it doesn't allow you to go directly back to the home page. No big deal, just something to be aware of.
 
@@ -83,7 +87,9 @@ At step 4, put the suggested template into `app.component.html` rather than inli
 
 This template references a logo file which you won't have. Instead, try adding a styled FriendFace app header into the `<header>` tag of `app.component.html` using HTML and CSS. For example, a coloured bar across the top of the screen saying "FriendFace" in a custom font. Check that it displays properly.
 
-// create skeleton app component & home component, with styled child header component (FriendFace)
+## 2.3 Add features to `HomeComponent`
+
+// TODO: decide where to go from here. At this point the tutorial gets you to add forms which aren't hooked up to anything, just so that there is something to look at on screen. This probably won't be of any use to us, we may want some other kind of placeholder while the grad sets up an interface, post list component, and finally a submit post form.
 
 // make your JS post type into a lovely interface p.4
 
@@ -95,23 +101,6 @@ This template references a logo file which you won't have. Instead, try adding a
 // mock server with json-server p.14
 
 // later, full-stack section: hook server up to own API 
-
-
-2. Watch part 2:
-   1. Use the `create-react-app tool` to create a React project called `friendface-ui` in the root of this repo.
-   2. Install the React Developer Tools.
-   3. Install any plugins for the IDE of your choice (VSCode or IntelliJ Ultimate recommended).
-3. Watch part 3:
-   1. Change your App’s title to `FriendFace`.
-   2. Update the description in the `<meta>` tag to something more appropriate.
-4. Watch part 4 - Delete the code and tidy the files as the instructor does.
-5. Watch part 5 - Play around with JSX, creating consts, using conditionals.
-6. Watch part 6:
-   1. Create a components folder.
-   2. Create your first component!  Create a `Header` component with an appropriate title and subtitle.
-   3. Try out the component style if you like, although not needed for this task.
-7. Watch part 7 and 8 - have a play around with props, default props and propTypes and add to your `Header`.
-8. Watch part 9 - Style your Header as you see fit using index.css.
 
 ### Task 2 - Buttons + Events
 In this step, we will create a new component and add a submit button.
