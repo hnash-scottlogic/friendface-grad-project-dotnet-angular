@@ -34,23 +34,23 @@ The first page of the tutorial instructs you to download a zip file of a default
 
 Instead, we can set up a new app in the way the Angular CLI wants you to. Open a command prompt and run:
 
-`cd C:\Projects`
+`cd C:\Dev`
 
-Followed by:
+(where this is whichever folder you have been using for other FriendFace tasks), followed by:
 
-`ng new`
+`ng new --routing false`
 
-// TODO we need to get the install location for global npm modules added to users' PATH by default
+We are using the `--routing false` flag for now, although you will add routing to your project later on.
 
-You will be presented with a series of options. The default options are fine (no to sending usage data, stylesheets as CSS) so you can just press Enter to accept the defaults. The only exception is when you are asked for a project name. Enter `friendface-grad-project`.
+You will be presented with a series of options. The default options are fine (no to sending usage data, stylesheets as CSS, no to SSR) so you can just press Enter to accept the defaults. The only exception is when you are asked for a project name. Enter `friendface-grad-project`.
 
-This will create a `C:\Projects\friendface-grad-project` folder containing a skeleton Angular app.
+This will create a `C:\Dev\friendface-grad-project` folder containing a skeleton Angular app.
 
 Whenever you see the tutorial refer to the `first-app` folder, think of it as meaning this `friendface-grad-project` folder.
 
 In Visual Studio Code, open this folder (File > Open Folder). You may get a prompt asking if you want to open the associated Git repository - accept this.
 
-Note that terminal commands from this point on are best run from within VS Code (go to Terminal > New Terminal if you ever need to bring up a terminal).
+Note that terminal commands from this point on are best run from within VS Code (go to Terminal > New Terminal if you ever need to bring up a terminal). It is also best to choose a "Command Prompt" terminal from the drop-down beside the + in the Terminal window, as opposed to a PowerShell terminal, since PowerShell scripts are disabled by default on Scott Logic laptops.
 
 ## 1.2 Test the default app
 
@@ -68,6 +68,20 @@ Follow the tutorial. The only difference you might see are:
 Follow the tutorial. Use the title "FriendFace" instead of "Homes", including inside `app.component.ts`.
 
 At step 4, you are instructed to look for a `template` variable inside the `@Component` decorator of `app.component.ts`. You will instead find a `templateUrl` variable pointing to `app.component.html`. This is a more standard and robust way of specifying the HTML template of an Angular component. Change the contents of the `app.component.html` file to `<h1>Hello world!</h1>` as instructed (delete all of the provided sample content).
+
+# 2. Create home component
+
+Read the explanation of Angular components.
+
+## 2.1 Create the HomeComponent
+
+Follow the tutorial adding a HomeComponent.
+
+## 2.2 Add the new component to your app's layout
+
+At step 4, put the suggested template into `app.component.html` rather than inline in a `template` variable.
+
+This template references a logo file which you won't have. Instead, try adding a styled FriendFace app header into the `<header>` tag of `app.component.html` using HTML and CSS. For example, a coloured bar across the top of the screen saying "FriendFace" in a custom font. Check that it displays properly.
 
 // create skeleton app component & home component, with styled child header component (FriendFace)
 
