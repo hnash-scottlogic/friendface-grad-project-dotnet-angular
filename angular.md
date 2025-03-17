@@ -3,25 +3,26 @@
 The first task will be to implement your FriendFace UI from the [first project](https://github.com/ScottLogic/friendface-html-grad-project) in Angular.
 
 > Things to note:
-> - We'd recommend doing 1 PR per top-level numbered section below.
-> - If you see anything online relating to "AngularJS", that refers to the v1 release of Angular, before the project became maintained by Google. Angular v2 and later (this tutorial was written for Angular v18) was a total redesign, and any information regarding AngularJS should be treated as irrelevant.
+> - We'd recommend doing 1 pull request per top-level numbered section below.
+> - If you see anything online relating to "AngularJS", that refers to the v1 release of Angular, before the project became maintained by Google. Angular v2 was a total redesign, and any information regarding AngularJS should be treated as irrelevant.
 
 We are going to be following the official tutorial for Angular v18, but re-creating FriendFace instead of the housing portal app suggested by the tutorial.
 
-Note that v18 is not the latest version, but later versions have brought in some fairly major changes which are yet to be widely adopted by the code you're likely to see on our client projects! (e.g. use of control flow in templates like `@for` instead of structural directives like `*ngFor`).
+Note that v18 is not the latest version, but later versions have brought in some fairly major changes which are yet to be widely adopted. We've designed this tutorial to be modern but reflective of the sort of code you're likely to see on our client projects (e.g. we're sticking with structural directives in templates like `*ngFor` instead of new(ish) control flows like `@for`).
 
 # Setting up for Angular development
 
 Open up the official Angular tutorial, found [here](https://v18.angular.dev/tutorials/first-app).
 
 Scroll to the "Local development environment" section. Let's tick off these requirements:
-1. Angular v18 is compatible with Node.js versions 18, 20 and 22.
-2. Let's install Node.js v22. This is available on the Scott Logic Company Portal. Company Portal is a desktop app which should be installed on your Scott Logic laptop. In the Apps section, install "Node.js 22 LTS".
-3. Open Command Prompt (in any location) and run `npm install -g @angular/cli@18`. Note the `@18` appended onto the command suggested on the tutorial. This tells npm to get the latest available `18.x` version of the `@angular/cli` package.
-4. IDE:
-   1. If it is not already installed, you can install Visual Studio Code from the Company Portal.
-   2. You should install the Angular Language Service in VS Code from the Extensions section.
+1. Node.js - a javascript runtime environment we use to help us develop. Angular v18 is compatible with Node.js versions 18, 20 and 22, so we'll install Node.js v22.
+This is available on the Scott Logic [Company Portal](https://scottlogic.atlassian.net/wiki/spaces/ITSupport/pages/3612475407/Install+Software+from+Company+Portal). In the Apps section, install "Node.js 22 LTS".
+2. Angular v18 - Open Command Prompt (in any location) and run `npm install -g @angular/cli@18`. Note the `@18` appended onto the command suggested on the tutorial. This tells npm to get the latest available `18.x` version of the `@angular/cli` package. ([npm](https://en.wikipedia.org/wiki/Npm) is a package manager for node)
+3. IDE - VS Code.
+   If it is not already installed, you can install Visual Studio Code from the Company Portal.
+   You should then install the Angular Language Service in VS Code from the Extensions section (the logo of square blocks in the VS Code Activity Bar).
 
+// TODO: does this need to go before 2. ?
 One more thing we need to do. The `@angular/cli` package should have been installed in this folder: `%USERPROFILE%\AppData\Roaming\npm`. We need to add this folder to the Windows environment variable called PATH. When you type commands into a command prompt, Windows searches all the locations in your PATH for a file matching the first word in your command.
 
 Press the Windows key on your keyboard and type in and run "Edit environment variables for your account". In the top pane, highlight the PATH row and click Edit. Add an entry in the table with value `%USERPROFILE%\AppData\Roaming\npm`. Click OK twice to save.
@@ -34,9 +35,9 @@ Clicking the right-arrow `>` from the [tutorial home/setup page](https://v18.ang
 
 ## 1.1 Download the default app
 
-The first page of the tutorial instructs you to download a zip file of a default app. It seems like this is not implemented very well. They instruct you to look for a folder named `first-app` inside the unzipped folder, which doesn't exist.
+The first page of the tutorial instructs you to download a zip file of a default app. This doesn't match its own instructions and isn't what we want, so we're going to skip it and make our own.
 
-Instead, we can set up a new app in the way the Angular CLI wants you to. Open a command prompt and run:
+We can set up a new app in the way the Angular CLI wants you to. Open a command prompt and run:
 
 `cd C:\Dev`
 
@@ -54,9 +55,9 @@ Whenever you see the tutorial refer to the `first-app` folder, think of it as me
 
 In Visual Studio Code, open this folder (File > Open Folder). You may get a prompt asking if you want to open the associated Git repository - accept this.
 
-Note that terminal commands from this point on are best run from within VS Code (go to Terminal > New Terminal if you ever need to bring up a terminal). It is also best to choose a "Command Prompt" terminal from the drop-down beside the + in the Terminal window, as opposed to a PowerShell terminal, since PowerShell scripts are disabled by default on Scott Logic laptops.
+Note that terminal commands from this point on are most easily run from within VS Code (go to Terminal > New Terminal to bring one up). It is best to choose a "Command Prompt" terminal from the drop-down beside the + in the Terminal window, as opposed to a PowerShell terminal, since PowerShell scripts are disabled by default on Scott Logic laptops.
 
-## 1.2 Test the default app
+## 1.2 Try out the default app
 
 Follow the tutorial running `npm install` and `ng serve`.
 
@@ -80,6 +81,7 @@ Read the explanation of Angular components.
 ## 2.1 Create the HomeComponent
 
 Follow the tutorial adding a HomeComponent.
+// TODO: after this you should have... Is it just a file?
 
 ## 2.2 Add the new component to your app's layout
 
@@ -90,6 +92,8 @@ This template references a logo file which you won't have. Instead, try adding a
 ## 2.3 Add features to `HomeComponent`
 
 // TODO: decide where to go from here. At this point the tutorial gets you to add forms which aren't hooked up to anything, just so that there is something to look at on screen. This probably won't be of any use to us, we may want some other kind of placeholder while the grad sets up an interface, post list component, and finally a submit post form.
+
+// <pre> is a useful tag to know about - could chuck one of those in and have them put that in as a placeholder
 
 // make your JS post type into a lovely interface p.4
 
@@ -119,6 +123,8 @@ In this step, we will create a new component and add a submit button.
    1. Change the dummy posts to use your first hook - `useState`.
    2. Instead of using a global state in the App like the instructor does, put this PR up and move onto the next step - Redux.
 
+// TODO: check in with James/Verity etc about whether we need to do NgRx
+// make it an extension task
 ### Task 3 - Redux React Tutorial - State Management
 Tutorial found [here](https://www.youtube.com/watch?v=k68j9xlbHHk) (This tutorial uses `redux-toolkit` which allows us to get away with things that aren't best practice, we will try and promote best practice in these tasks where possible).
 
@@ -157,18 +163,21 @@ In this task we will add a state store using redux. You may want to consider usi
 8. Feel free to watch the rest of the tutorial to see how to add multiple reducers.
 
 
-## Task 4 - React JS Crash Course
+## Task 4 - Angular Crash Course
+
+// TODO: look at this and see what we can do in Angular
 Tutorial found [here](https://www.youtube.com/watch?v=w7ejDZ8SWv8), same one as Task 1 and 2.
 
 You now have most of the knowledge you need to complete this part of the project. The steps in this task will be mostly up to you as developers. We'd recommend watching the rest of the tutorial where you take or leave the functionality that you want. You will have to manage branching strategies, when to make a PR etc. yourselves.
 
 Here is a list of the Acceptance Criteria - things that must be met before you can put down React and move onto API work:
 * Add basically everything that you had in the [friendface-html-grad-project](https://github.com/ScottLogic/friendface-html-grad-project). Some of this can be copied across but must be written in React.
-  * Create post input fields (part 20 + 21 of the tutorial covers forms. Remember to use Redux for state management!).
-  * Add UI validation to fields.
+  * Create post input fields // NO (part 20 + 21 of the tutorial covers forms. Remember to use Redux for state management!).
+  * Add UI validation to fields. // is there a good tutorial for this?
   * Add a sort button (you don't need to add functionality as this will be handled by the backend).
   * Add a filter button (you don't need to add functionality as this will be handled by the backend).
   * Add a like button.
+
 * Components are written as functions.
 * Redux is used as your state store.
 * The UI must be able to call out to your backend. Use the `useEffect` hook to do this.
@@ -180,3 +189,4 @@ We've added a list of some steps that will be nice, but not essential, to add:
 3. Part 19 - Add a message if there are no posts (ngIf)
 4. Part 32 - Add another page - about?
 5. Update the Favicon to something more relevant to your app.
+// state?
