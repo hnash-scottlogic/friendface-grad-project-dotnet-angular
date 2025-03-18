@@ -81,7 +81,8 @@ Read the explanation of Angular components.
 ## 2.1 Create the HomeComponent
 
 Follow the tutorial adding a HomeComponent.
-// TODO: after this you should have... Is it just a file?
+
+Just like the tutorial says, this doesn't actually change the way the app renders right now. We're just setting up the structure of our app.
 
 ## 2.2 Add the new component to your app's layout
 
@@ -91,7 +92,21 @@ This template references a logo file which you won't have. Instead, try adding a
 
 ## 2.3 Add features to `HomeComponent`
 
-// TODO: decide where to go from here. At this point the tutorial gets you to add forms which aren't hooked up to anything, just so that there is something to look at on screen. This probably won't be of any use to us, we may want some other kind of placeholder while the grad sets up an interface, post list component, and finally a submit post form.
+Here's where we're going to diverge from the tutorial for a bit, since the tutorial wants you to build a housing app. We'll do FriendFace stuff instead!
+
+Our HomeComponent is going to contain two more components: one for submitting posts, which will have a form, and one for displaying posts which have been submitted.
+
+Add another component by running:
+
+`ng generate component submit-post`
+
+Use the template and styles given for the HomeComponent in your new SubmitPostComponent. This template adds an input box, which is going to become the box where a user types the text they want to post.
+
+Change the button text from "Search" to "Post" and tweak the input placeholder text to something more appropriate.
+
+Note that we won't actually make the input and button do anything until a little later.
+
+// TODO: my idea is to eventually have this form talk back to the HomeComponent through an @Output(), which in turn will store posts and pass them through to the post list component through an @Input().
 
 // <pre> is a useful tag to know about - could chuck one of those in and have them put that in as a placeholder
 
