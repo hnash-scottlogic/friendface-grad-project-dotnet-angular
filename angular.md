@@ -134,9 +134,38 @@ Play around with the following CSS rules to change the appearance of the input b
 
 # 4. Creating an interface
 
-// make your JS post type into a lovely interface p.4
+Read the explanation of interfaces.
 
-// create a single post component - with dynamic values - p.7
+## 4.1 Create a new Angular interface
+
+Create an interface called `post` (instead of `housingLocation`). 
+
+## 4.2 Add properties to the new interface
+
+Give this interface the same fields as the example post in the HTML-only version of the project: `author`, `date` and `content` (all strings).
+
+## 4.3 Create a test [post] for your app
+
+Add a single example `post` to your HomeComponent (instead of a `housingLocation`).
+
+# 5. Add an input parameter to the component
+
+This is where we start getting the Angular components talking to each other - a key feature of any Angular app.
+
+Follow the tutorial, inputting the example `post` from the HomeComponent into the PostListComponent.
+
+# 6. Add a property binding to a component’s template
+
+Follow the tutorial, completing the implementation of the `@Input()` field on PostListComponent.
+
+# 7. Add an interpolation to a component’s template
+
+Another key feature of an Angular app is how a component can manipulate what's on screen.
+
+Read the tutorial. Your goal here is to display the example post on screen.
+
+Once you have the author, date and content displaying, take some time to add styling.
+
 // make something to render posts - ngFor, p.8 of tutorial
 // add service to provide static posts - tutorial p.9
 // p 10 is routing - this is worth grads seeing
