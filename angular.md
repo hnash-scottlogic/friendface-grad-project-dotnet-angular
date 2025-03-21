@@ -106,25 +106,23 @@ We'll add this component to our site in the next section.
 
 # 3. Create the application’s [PostList] component
 
-## 3.1 Create the [`PostListComponent`]
+## 3.1 Create the [`DisplayPostComponent`]
 
-Follow the tutorial. It gets you to run another `ng generate component` command. Call the new one `post-list`.
+Follow the tutorial. It gets you to run another `ng generate component` command. Call the new one `display-post`.
 
 ## 3.2 Add the new component to your app's layout
 
-Follow the tutorial, repeating the steps for both `SubmitPostComponent` and `PostListComponent` rather than `HousingLocationComponent`.
+Follow the tutorial, repeating the steps for both `SubmitPostComponent` and `DisplayPostComponent` rather than `HousingLocationComponent`.
 
 Notice the extra import of `CommonModule` from `@angular/common`.
 
-At this point you can serve your app and view the two components you have created. You should see the text "post-list works!" beneath a not-very-pretty looking input box and button.
+At this point you can serve your app and view the two components you have created. You should see the text "display-post works!" beneath a not-very-pretty looking input box and button.
 
 Change the button text from "Search" to "Post" and tweak the input placeholder text to something more appropriate.
 
 Note that we won't actually make the input and button do anything until a little later.
 
-Change the text on the PostListComponent to some different placeholder text contained in a `<pre>` tag. You could use the well-known "lorem ipsum" placeholder text which is widely available online.
-
-// TODO: my idea is to eventually have this form talk back to the HomeComponent through an @Output(), which in turn will store posts and pass them through to the post list component through an @Input().
+Change the text on the DisplayPostComponent to some different placeholder text contained in a `<pre>` tag. You could use the well-known "lorem ipsum" placeholder text which is widely available online.
 
 ## 3.3 Add the styles for the component
 
@@ -152,11 +150,11 @@ Add a single example `post` to your HomeComponent (instead of a `housingLocation
 
 This is where we start getting the Angular components talking to each other - a key feature of any Angular app.
 
-Follow the tutorial, inputting the example `post` from the HomeComponent into the PostListComponent.
+Follow the tutorial, inputting the example `post` from the HomeComponent into the DisplayPostComponent.
 
 # 6. Add a property binding to a component’s template
 
-Follow the tutorial, completing the implementation of the `@Input()` field on PostListComponent.
+Follow the tutorial, completing the implementation of the `@Input()` field on DisplayPostComponent.
 
 # 7. Add an interpolation to a component’s template
 
@@ -166,30 +164,18 @@ Read the tutorial. Your goal here is to display the example post on screen.
 
 Once you have the author, date and content displaying, take some time to add styling.
 
-// make something to render posts - ngFor, p.8 of tutorial
+# 8. Use *ngFor to list objects in component
+
+This section introduces your first structural directive, `*ngFor`. In Angular, a directive can feed some information to, and somehow change, a component which is part of your template. A structural directive can be used on *any* tag in your template, and its effect is to somehow manipulate that tag. The `*ngFor` directive is used to repeat a tag.
+
+Follow the tutorial, changing your single example `post` into multiple example posts in a `postList`, and displaying one DisplayPostComponent per post.
+
 // add service to provide static posts - tutorial p.9
 // p 10 is routing - this is worth grads seeing
 // make form to add a post p.12
 // mock server with json-server p.14
 
 // later, full-stack section: hook server up to own API 
-
-### Task 2 - Buttons + Events
-In this step, we will create a new component and add a submit button.
-
-1. Watch part 10:
-   1. Create a new component that will contain your create-a-post functionality. Name it something appropriate. This will house everything needed to create a post, but for now will just include the submit button.
-   2. Create a button component and style it appropriately using your css file. Add propTypes and default props as appropriate.
-   3. Add the Button component to the component from 1.
-2. Watch part 11 - Add an onClick event as a prop that just logs something for now. This will eventually ping off a request to your backend API.
-3. Watch part 12 + 13:
-   1. Create a new component, as the instructor does, but call it `Posts` instead. This will contain the posts that you've made.
-   2. Add a list of dummy Post objects with all the values it needs (id, author, date, etc.).
-   3. Add the Posts component to your `App`.
-   4. In Posts, map through your dummy posts adding the fields to the screen. Style as preferred.
-4. Watch part 14 + 15:
-   1. Change the dummy posts to use your first hook - `useState`.
-   2. Instead of using a global state in the App like the instructor does, put this PR up and move onto the next step - Redux.
 
 // TODO: check in with James/Verity etc about whether we need to do NgRx
 // make it an extension task
