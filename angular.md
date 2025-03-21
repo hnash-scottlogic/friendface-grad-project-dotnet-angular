@@ -170,8 +170,22 @@ This section introduces your first structural directive, `*ngFor`. In Angular, a
 
 Follow the tutorial, changing your single example `post` into multiple example posts in a `postList`, and displaying one DisplayPostComponent per post.
 
-// add service to provide static posts - tutorial p.9
-// p 10 is routing - this is worth grads seeing
+# 9. Angular services
+
+Follow the tutorial, moving your `postList` into a PostsService.
+
+Instead of `getHousingLocationById`, implement a `getPostsByAuthor` method which accepts an author's name and returns all posts they have written.
+
+# 10. Add routes to the application
+
+Follow the tutorial, creating an AuthorComponent and creating a route for it.
+
+Users should be able to navigate to `author/:authorName` and view only the posts authored by that person.
+// TODO: this involves a string param, check if any URL decoding magic is needed
+
+Because you set up your FriendFace header in AppComponent, the same place where the `router-outlet` tag is added, this header should automatically appear on all the routes of your app.
+
+
 // make form to add a post p.12
 // mock server with json-server p.14
 
