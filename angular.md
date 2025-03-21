@@ -100,15 +100,39 @@ Add another component by running:
 
 `ng generate component submit-post`
 
-Use the template and styles given for the HomeComponent in your new SubmitPostComponent. This template adds an input box, which is going to become the box where a user types the text they want to post.
+Use the template given for the HomeComponent in your new SubmitPostComponent. (Leave the styles alone for now.) This template adds an input box, which is going to become the box where a user types the text they want to post.
+
+We'll add this component to our site in the next section.
+
+# 3. Create the application’s [PostList] component
+
+## 3.1 Create the [`PostListComponent`]
+
+Follow the tutorial. It gets you to run another `ng generate component` command. Call the new one `post-list`.
+
+## 3.2 Add the new component to your app's layout
+
+Follow the tutorial, repeating the steps for both `SubmitPostComponent` and `PostListComponent` rather than `HousingLocationComponent`.
+
+Notice the extra import of `CommonModule` from `@angular/common`.
+
+At this point you can serve your app and view the two components you have created. You should see the text "post-list works!" beneath a not-very-pretty looking input box and button.
 
 Change the button text from "Search" to "Post" and tweak the input placeholder text to something more appropriate.
 
 Note that we won't actually make the input and button do anything until a little later.
 
+Change the text on the PostListComponent to some different placeholder text contained in a `<pre>` tag. You could use the well-known "lorem ipsum" placeholder text which is widely available online.
+
 // TODO: my idea is to eventually have this form talk back to the HomeComponent through an @Output(), which in turn will store posts and pass them through to the post list component through an @Input().
 
-// <pre> is a useful tag to know about - could chuck one of those in and have them put that in as a placeholder
+## 3.3 Add the styles for the component
+
+Time to use your CSS skills to make that form look a bit prettier.
+
+Play around with the following CSS rules to change the appearance of the input box and button: `padding`, `border`, `border-radius` and `color`.
+
+# 4. Creating an interface
 
 // make your JS post type into a lovely interface p.4
 
