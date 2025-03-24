@@ -15,25 +15,27 @@ Note that v18 is not the latest version, but later versions have brought in some
 Open up the official Angular tutorial, found [here](https://v18.angular.dev/tutorials/first-app).
 
 Scroll to the "Local development environment" section. Let's tick off these requirements:
-1. Node.js - a javascript runtime environment we use to help us develop. Angular v18 is compatible with Node.js versions 18, 20 and 22, so we'll install Node.js v22.
-This is available on the Scott Logic [Company Portal](https://scottlogic.atlassian.net/wiki/spaces/ITSupport/pages/3612475407/Install+Software+from+Company+Portal). In the Apps section, install "Node.js 22 LTS".
-2. Angular v18 - Open Command Prompt (in any location) and run `npm install -g @angular/cli@18`. Note the `@18` appended onto the command suggested on the tutorial. This tells npm to get the latest available `18.x` version of the `@angular/cli` package. ([npm](https://en.wikipedia.org/wiki/Npm) is a package manager for node)
+1. Node.js - a JavaScript runtime environment which allows us to run JS outside of a browser and gives much nicer debug information.
+Angular v18 is compatible with Node.js versions 18, 20 and 22, so we'll install Node.js v22. This is available on the Scott Logic [Company Portal](https://scottlogic.atlassian.net/wiki/spaces/ITSupport/pages/3612475407/Install+Software+from+Company+Portal). In the Apps section, install "Node.js 22 LTS".
+2. Angular v18 + CLI - Open Command Prompt (in any location) and run `npm install -g @angular/cli@18`. Note the `@18` appended onto the command suggested on the tutorial. This tells npm to get the latest available `18.x` version of the `@angular/cli` package. ([npm](https://en.wikipedia.org/wiki/Npm) is a package manager for node)
 3. IDE - VS Code.
    If it is not already installed, you can install Visual Studio Code from the Company Portal.
    You should then install the Angular Language Service in VS Code from the Extensions section (the logo of square blocks in the VS Code Activity Bar).
 
-// TODO: does this need to go before 2. ?
-One more thing we need to do. The `@angular/cli` package should have been installed in this folder: `%USERPROFILE%\AppData\Roaming\npm`. We need to add this folder to the Windows environment variable called PATH. When you type commands into a command prompt, Windows searches all the locations in your PATH for a file matching the first word in your command.
+4. Add npm location to path
 
-Press the Windows key on your keyboard and type in and run "Edit environment variables for your account". In the top pane, highlight the PATH row and click Edit. Add an entry in the table with value `%USERPROFILE%\AppData\Roaming\npm`. Click OK twice to save.
+   The `@angular/cli` package should have been installed in the folder `C:\Users\%USERPROFILE%\AppData\Roaming\npm`. We need to add this folder to the Windows environment variable called PATH. When you type commands into a command prompt, Windows searches all the locations in your PATH for a file matching the first word in your command.
 
-You now have access to Node.js, which helps to run JavaScript scripts on your local machine, and the Angular CLI. A CLI (Command Line Interface) provides short aliases for useful commands. The Angular CLI allows you to set up, manage, and eventually build and run an Angular project. The Angular CLI is a file called `ng.cmd`. Therefore, you call the Angular CLI by typing commands starting with `ng`. The rest of the command is passed as arguments to the script contained within `ng.cmd`.
+   Press the Windows key on your keyboard and type in and run "Edit environment variables for your account". In the top pane, select the PATH row and click Edit. Add an entry in the table with value `%USERPROFILE%\AppData\Roaming\npm`. Click OK in both windows to save & close.
 
-Clicking the right-arrow `>` from the [tutorial home/setup page](https://v18.angular.dev/tutorials/first-app) takes you to [page 1 of the tutorial proper](https://v18.angular.dev/tutorials/first-app/01-hello-world). Note that the left-arrow is disabled on the latter page - confusingly it doesn't allow you to go directly back to the home page. No big deal, just something to be aware of.
+You now have access to Node.js and the Angular CLI.
+A CLI (Command Line Interface) provides short aliases for useful commands. The Angular CLI allows you to set up, manage, and eventually build and run an Angular project. The Angular CLI is a file called `ng.cmd`. Therefore, you call the Angular CLI by typing commands starting with `ng`. The rest of the command is passed as arguments to the script contained within `ng.cmd`.
+
+Clicking the right-arrow `>` from the [tutorial home/setup page](https://v18.angular.dev/tutorials/first-app) takes you to [page 1 of the tutorial proper](https://v18.angular.dev/tutorials/first-app/01-hello-world). Note that the left-arrow is disabled on the latter page - confusingly it doesn't allow you to go directly back to the home page. No big deal, just scroll back up to our original link if you need to get back there.
 
 # 1. Hello world
 
-## 1.1 Download the default app
+## 1.1 (Don't) download the default app
 
 The first page of the tutorial instructs you to download a zip file of a default app. This doesn't match its own instructions and isn't what we want, so we're going to skip it and make our own.
 
@@ -53,6 +55,7 @@ This will create a `C:\Dev\friendface-grad-project` folder containing a skeleton
 
 Whenever you see the tutorial refer to the `first-app` folder, think of it as meaning this `friendface-grad-project` folder.
 
+// TODO: will this happen? Do they need a "put it in git" step?
 In Visual Studio Code, open this folder (File > Open Folder). You may get a prompt asking if you want to open the associated Git repository - accept this.
 
 Note that terminal commands from this point on are most easily run from within VS Code (go to Terminal > New Terminal to bring one up). It is best to choose a "Command Prompt" terminal from the drop-down beside the + in the Terminal window, as opposed to a PowerShell terminal, since PowerShell scripts are disabled by default on Scott Logic laptops.
@@ -63,7 +66,7 @@ Follow the tutorial running `npm install` and `ng serve`.
 
 ## 1.3 Review the files in the project
 
-Follow the tutorial. The only difference you might see are:
+Follow the tutorial. The only differences you might see are:
 
 - `favicon.ico` is in a different place (the `public` folder)
 - there is no `assets` folder
