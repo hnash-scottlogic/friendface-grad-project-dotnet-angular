@@ -58,6 +58,8 @@ Whenever you see the tutorial refer to the `first-app` folder, think of it as me
 // TODO: will this happen? Do they need a "put it in git" step?
 In Visual Studio Code, open this folder (File > Open Folder). You may get a prompt asking if you want to open the associated Git repository - accept this.
 
+Now is a good time to commit what ng new has generated so that you and your mentor can easily see what was provided and what has changed since.
+
 Note that terminal commands from this point on are most easily run from within VS Code (go to Terminal > New Terminal to bring one up). It is best to choose a "Command Prompt" terminal from the drop-down beside the + in the Terminal window, as opposed to a PowerShell terminal, since PowerShell scripts are disabled by default on Scott Logic laptops.
 
 ## 1.2 Try out the default app
@@ -181,57 +183,36 @@ Instead of `getHousingLocationById`, implement a `getPostsByAuthor` method which
 
 # 10. Add routes to the application
 
-Follow the tutorial, creating an AuthorComponent and creating a route for it.
+Follow the tutorial, creating an AuthorComponent (instead of Details) and creating a route for it.
 
-Users should be able to navigate to `author/:authorName` and view only the posts authored by that person.
+Users should be able to navigate to `author/:authorName` and view only the posts authored by that person, reusing the components you created earlier.
+
 // TODO: this involves a string param, check if any URL decoding magic is needed
 
 Because you set up your FriendFace header in AppComponent, the same place where the `router-outlet` tag is added, this header should automatically appear on all the routes of your app.
 
+// P11 does router links, are we going to have them make a link somewhere? e.g. make the name on a post be a router link?
 
-// make form to add a post p.12
+# 11. 
+
+# 12. Create Post Input Form
+
+Follow the tutorial, adding the submit function code to your PostsService and the form markup and code to the ___ component.
+
+
+// whack it in an existing component below the For? It needs to be somewhere straightforward
+// Starts assuming they have the buttons from the Details page one - should we whack that in the bottom of the posts list component?
+
+// concept of model?
+
 // mock server with json-server p.14
 
 // later, full-stack section: hook server up to own API 
 
-// TODO: check in with James/Verity etc about whether we need to do NgRx
-// make it an extension task
+// NgRx would be an extension task
 ### Task 3 - Redux React Tutorial - State Management
-Tutorial found [here](https://www.youtube.com/watch?v=k68j9xlbHHk) (This tutorial uses `redux-toolkit` which allows us to get away with things that aren't best practice, we will try and promote best practice in these tasks where possible).
 
-In this task we will add a state store using redux. You may want to consider using the Redux DevTools extension for Google Chrome.
-
-1. Watch part 1 and 2 - Intro + What is State Management?
-2. Watch part 3:
-   1. Install redux.
-   2. Install react-redux.
-   3. Install redux-toolkit.
-3. Watch part 4. You've already done this bit but nice to follow what’s going on.
-4. Watch part 5:
-   1. Create a new folder called 'store'. Within this folder, create your store in a file called 'store.js'. Add an empty reducer to the store.
-   2. Import your store to app.js. Wrap your App in a provider that references your store.
-   3. Understand what a reducer is.
-   4. Create a folder called features and add a `postsSlice.js` file.
-5. Watch part 6:
-   1. Create a posts slice. Unlike the tutorial, we want this to be a list. It may be more readable to create a const called `initialState` which is called in your `createSlice()` method.
-      ```js
-      const initialState = {
-         posts : [
-            {author: "Seth"}, //add some dummy data in here, for now, for all the necessary fields of a post
-            {author: "Ed" }
-         ]
-      }
-      ```
-   2. Create an `addPost` reducer that will add the `action.payload` (a post) to your list state. Redux reducers don't allow mutatation (modify in-place) of the input state (i.e. the data stored in the state), however the tutorial does mutate this state (which is enabled by `redux-toolkit` magic). We suggest you instead don't mutate this data so you can follow best practice; to do this you can `return` a new state that is a copy of the data in the old state with the required adjustments - you may find the [spread operator](https://www.w3schools.com/react/react_es6_spread.asp) useful for this.
-   3. Import your reducer to your Posts component.
-6. Watch part 7:
-   1. Import the `useSelector` hook.
-   2. Create a posts variable and set it to the value of your posts in your store. See your UI be updated with what's in the initial state.
-   3. Update your `initialState` in your redux slice to be an empty list.
-7. Watch part 8:
-   1. Import `useDispatch` and `addPost` in your component that creates a post.
    2. Set up your submit button to dispatch a dummy post to your store. Do not expect the page to be updated to display the post yet - this will be implemented in task 4.
-8. Feel free to watch the rest of the tutorial to see how to add multiple reducers.
 
 
 ## Task 4 - Angular Crash Course
@@ -239,25 +220,33 @@ In this task we will add a state store using redux. You may want to consider usi
 // TODO: look at this and see what we can do in Angular
 Tutorial found [here](https://www.youtube.com/watch?v=w7ejDZ8SWv8), same one as Task 1 and 2.
 
-You now have most of the knowledge you need to complete this part of the project. The steps in this task will be mostly up to you as developers. We'd recommend watching the rest of the tutorial where you take or leave the functionality that you want. You will have to manage branching strategies, when to make a PR etc. yourselves.
+You now have most of the knowledge you need to complete this part of the project. The steps in this task will be mostly up to you as developers. We'd recommend reading through the rest of the tutorial where you take or leave the functionality that you want. You will have to manage branching strategies, when to make a PR etc. yourselves.
 
-Here is a list of the Acceptance Criteria - things that must be met before you can put down React and move onto API work:
-* Add basically everything that you had in the [friendface-html-grad-project](https://github.com/ScottLogic/friendface-html-grad-project). Some of this can be copied across but must be written in React.
-  * Create post input fields // NO (part 20 + 21 of the tutorial covers forms. Remember to use Redux for state management!).
+Here is a list of the Acceptance Criteria - things that must be met before you can put down ANgular and move onto API work:
+* Add basically everything that you had in the [friendface-html-grad-project](https://github.com/ScottLogic/friendface-html-grad-project). Some of this can be copied across but must be written in Angular.
   * Add UI validation to fields. // is there a good tutorial for this?
+
+  // DO the next two conflict with the author page?
   * Add a sort button (you don't need to add functionality as this will be handled by the backend).
   * Add a filter button (you don't need to add functionality as this will be handled by the backend).
   * Add a like button.
 
-* Components are written as functions.
-* Redux is used as your state store.
+// TODO: update below
 * The UI must be able to call out to your backend. Use the `useEffect` hook to do this.
   * Part 27, 28 and 30 of the tutorial show you how to do this with a mock backend. We can switch this to your real backend in the next task. It may be useful to look at the [JS Async](https://www.w3schools.com/js/js_callback.asp) pages on W3schools for this.
 
+
+-------
+
 We've added a list of some steps that will be nice, but not essential, to add:
-1. Part 16 - Create a post component to tidy your posts code, passing the post in as a prop.
-2. Part 17 - Play around with icons.
-3. Part 19 - Add a message if there are no posts (ngIf)
-4. Part 32 - Add another page - about?
-5. Update the Favicon to something more relevant to your app.
-// state?
+- Unit test your __ component (pick one with a service?) This one might not be fun but knowing how to configure the Angular test bed will be handy later.
+This one could be a task in itself - add Jest with npm (?), run tests, test a component, mock a service, mock a child component. Discuss isolating things for test with mentor.
+- Encapsulate the new post form in its own component instead of keeping it directly in the posts component
+- Add a message in the posts list if there are no posts using ngIf
+- Read-up on Redux & RxJS and what sort of considerations might prompt one to use a store in an Angular app (LINK)
+Add a bit of state to... cache something? What is justifiable but easy?
+- Try changing your post list to use control flow instead of structural directives - use @ngFor instead of the *ngFor we used on p8
+- Give your app a snazy favicon, preferably an SVG
+- Allow the user to switch to dark mode (? specify how to avoid rabbithole)
+- Think about all the things you'd have to change to add an extra bit of data to each post (i.e. a new property to store in DB). Now change your service's submit method to take a postDto instead of separate parameters
+- Add eslint with typescript rules. Try customising your rules to add/remove...
