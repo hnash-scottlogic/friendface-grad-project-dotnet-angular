@@ -6,7 +6,7 @@ Create a Spring API which communicates between a frontend client and database st
 
 ## Taught Skills
 
-- React and Redux basics
+- Angular basics
 - Fundamentals of HTTP-based REST API
 - Introduction to Spring
 - Relational Database
@@ -34,7 +34,7 @@ The second task is to revisit some Java & Maven principles to set up your develo
 
 The overall goal here is to get a full stack social network application working. There will be several components we need to put in place that will touch every layer: database, api & client.
 
-Revisit your React application from task 1. This should be a good starting point to hook up to your new API.
+Revisit your Angular application from task 1. This should be a good starting point to hook up to your new API.
 
 With regards to testing, you should fully unit test _all code in the "service" layer of code_. This is what we consider to be business logic and where any calculation or logic should live. We can consider the "repository" layer (database access) as not necessary to unit test since we will likely be using a framework for this. Tests for the "controller" layer will likely be for validation and checking that the service is called correctly.
 
@@ -52,7 +52,7 @@ With regards to testing, you should fully unit test _all code in the "service" l
 
 ## Extension Tasks
 
-Well done for completing the tasks! You now have a fully functioning, fully tested, fullstack application 🎉
+Well done for completing the tasks! You now have a fully functioning, fully tested, full stack application 🎉
 
 The extension tasks below can be quite lengthy and with you going on grad project soon, you may only complete 1 or 2 max. Now is the time to explore something you have an interest in learning more about. Pick up an extension task, or go off-road and look into anything you'd like.
 
@@ -60,7 +60,7 @@ The extension tasks below can be quite lengthy and with you going on grad projec
 - Add user login functionality:
   - Check out JWT tokens and OAuth2 for guidance.
 - Get freaky with the UI:
-  - Use a component library (like [materialUI](https://mui.com/)) to jazz up your buttons, fields, navBars etc.
+  - Use a component library (like [materialUI](https://material.angular.io/)) to jazz up your buttons, fields, navBars etc.
   - Create your own components that do awesome things.
 - Explore automated/performance testing frameworks:
   - Add UI tests.
