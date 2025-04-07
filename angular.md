@@ -10,7 +10,7 @@ We are going to be following the official tutorial for Angular v18, but re-creat
 
 Note that v18 is not the latest version, but later versions have brought in some fairly major changes which are yet to be widely adopted. We've designed this tutorial to be modern but reflective of the sort of code you're likely to see on our client projects (e.g. we're sticking with structural directives in templates like `*ngFor` instead of new(ish) control flows like `@for`).
 
-# Setting up for Angular development
+## Setting up for Angular development
 
 Open up the official Angular tutorial, found [here](https://v18.angular.dev/tutorials/first-app).
 
@@ -33,9 +33,9 @@ A CLI (Command Line Interface) provides short aliases for useful commands. The A
 
 Clicking the right-arrow `>` from the [tutorial home/setup page](https://v18.angular.dev/tutorials/first-app) takes you to [page 1 of the tutorial proper](https://v18.angular.dev/tutorials/first-app/01-hello-world). Note that the left-arrow is disabled on the latter page - confusingly it doesn't allow you to go directly back to the home page. No big deal, just scroll back up to our original link if you need to get back there.
 
-# 1. Hello world
+## 1. [Hello world](https://v18.angular.dev/tutorials/first-app/01-hello-world)
 
-## 1.1 (Don't) download the default app
+### 1.1 (Don't) download the default app
 
 The first page of the tutorial instructs you to download a zip file of a default app. This doesn't match its own instructions and isn't what we want, so we're going to skip it and make our own.
 
@@ -62,40 +62,40 @@ Now is a good time to commit what ng new has generated so that you and your ment
 
 Note that terminal commands from this point on are most easily run from within VS Code (go to Terminal > New Terminal to bring one up). It is best to choose a "Command Prompt" terminal from the drop-down beside the + in the Terminal window, as opposed to a PowerShell terminal, since PowerShell scripts are disabled by default on Scott Logic laptops.
 
-## 1.2 Try out the default app
+### 1.2 Try out the default app
 
 Follow the tutorial running `npm install` and `ng serve`.
 
-## 1.3 Review the files in the project
+### 1.3 Review the files in the project
 
 Follow the tutorial. The only differences you might see are:
 
 - `favicon.ico` is in a different place (the `public` folder)
 - there is no `assets` folder
 
-## 1.4 Create `Hello World`
+### 1.4 Create `Hello World`
 
 Follow the tutorial. Use the title "FriendFace" instead of "Homes", including inside `app.component.ts`.
 
 At step 4, you are instructed to look for a `template` variable inside the `@Component` decorator of `app.component.ts`. You will instead find a `templateUrl` variable pointing to `app.component.html`. This is a more standard and robust way of specifying the HTML template of an Angular component. Change the contents of the `app.component.html` file to `<h1>Hello world!</h1>` as instructed (delete all of the provided sample content).
 
-# 2. Create home component
+## 2. [Create a Home component](https://v18.angular.dev/tutorials/first-app/02-HomeComponent)
 
 Read the explanation of Angular components.
 
-## 2.1 Create the HomeComponent
+### 2.1 Create the HomeComponent
 
 Follow the tutorial adding a HomeComponent.
 
 Just like the tutorial says, this doesn't actually change the way the app renders right now. We're just setting up the structure of our app.
 
-## 2.2 Add the new component to your app's layout
+### 2.2 Add the new component to your app's layout
 
 At step 4, put the suggested template into `app.component.html` rather than inline in a `template` variable.
 
 This template references a logo file which you won't have. Instead, try adding a styled FriendFace app header into the `<header>` tag of `app.component.html` using HTML and CSS. For example, a coloured bar across the top of the screen saying "FriendFace" in a custom font. Check that it displays properly.
 
-## 2.3 Add features to `HomeComponent`
+### 2.3 Add features to `HomeComponent`
 
 Here's where we're going to diverge from the tutorial for a bit, since the tutorial wants you to build a housing app. We'll do FriendFace stuff instead!
 
@@ -109,13 +109,13 @@ Use the template given for the HomeComponent in your new SubmitPostComponent. (L
 
 We'll add this component to our site in the next section.
 
-# 3. Create the application’s [PostList] component
+## 3. Create the application’s [PostList] component
 
-## 3.1 Create the [`DisplayPostComponent`]
+### 3.1 Create the [`DisplayPostComponent`]
 
 Follow the tutorial. It gets you to run another `ng generate component` command. Call the new one `display-post`.
 
-## 3.2 Add the new component to your app's layout
+### 3.2 Add the new component to your app's layout
 
 Follow the tutorial, repeating the steps for both `SubmitPostComponent` and `DisplayPostComponent` rather than `HousingLocationComponent`.
 
@@ -129,39 +129,39 @@ Note that we won't actually make the input and button do anything until a little
 
 Change the text on the DisplayPostComponent to some different placeholder text contained in a `<pre>` tag. You could use the well-known "lorem ipsum" placeholder text which is widely available online.
 
-## 3.3 Add the styles for the component
+### 3.3 Add the styles for the component
 
 Time to use your CSS skills to make that form look a bit prettier.
 
 Play around with the following CSS rules to change the appearance of the input box and button: `padding`, `border`, `border-radius` and `color`.
 
-# 4. Creating an interface
+## 4. [Creating an interface](https://v18.angular.dev/tutorials/first-app/04-interfaces)
 
 Read the explanation of interfaces.
 
-## 4.1 Create a new Angular interface
+### 4.1 Create a new Angular interface
 
 Create an interface called `post` (instead of `housingLocation`). 
 
-## 4.2 Add properties to the new interface
+### 4.2 Add properties to the new interface
 
 Give this interface the same fields as the example post in the HTML-only version of the project: `author`, `date` and `content` (all strings).
 
-## 4.3 Create a test [post] for your app
+### 4.3 Create a test [post] for your app
 
 Add a single example `post` to your HomeComponent (instead of a `housingLocation`).
 
-# 5. Add an input parameter to the component
+## 5. [Add an input parameter to the component](https://v18.angular.dev/tutorials/first-app/05-inputs)
 
 This is where we start getting the Angular components talking to each other - a key feature of any Angular app.
 
 Follow the tutorial, inputting the example `post` from the HomeComponent into the DisplayPostComponent.
 
-# 6. Add a property binding to a component’s template
+## 6. [Add a property binding to a component’s template](https://v18.angular.dev/tutorials/first-app/06-property-binding)
 
 Follow the tutorial, completing the implementation of the `@Input()` field on DisplayPostComponent.
 
-# 7. Add an interpolation to a component’s template
+## 7. [Add an interpolation to a component’s template](https://v18.angular.dev/tutorials/first-app/07-dynamic-template-values)
 
 Another key feature of an Angular app is how a component can manipulate what's on screen.
 
@@ -169,84 +169,69 @@ Read the tutorial. Your goal here is to display the example post on screen.
 
 Once you have the author, date and content displaying, take some time to add styling.
 
-# 8. Use *ngFor to list objects in component
+## 8. [Use *ngFor to list objects in component](https://v18.angular.dev/tutorials/first-app/08-ngFor)
 
 This section introduces your first structural directive, `*ngFor`. In Angular, a directive can feed some information to, and somehow change, a component which is part of your template. A structural directive can be used on *any* tag in your template, and its effect is to somehow manipulate that tag. The `*ngFor` directive is used to repeat a tag.
 
 Follow the tutorial, changing your single example `post` into multiple example posts in a `postList`, and displaying one DisplayPostComponent per post.
 
-# 9. Angular services
+## 9. [Angular services](https://v18.angular.dev/tutorials/first-app/09-services)
 
 Follow the tutorial, moving your `postList` into a PostsService.
 
 Instead of `getHousingLocationById`, implement a `getPostsByAuthor` method which accepts an author's name and returns all posts they have written.
 
-# 10. Add routes to the application
+## 10-11. [Add routes to the application](https://v18.angular.dev/tutorials/first-app/10-routing)
 
 Follow the tutorial, creating an AuthorComponent (instead of Details) and creating a route for it.
 
 Users should be able to navigate to `author/:authorName` and view only the posts authored by that person, reusing the components you created earlier.
 
-// TODO: this involves a string param, check if any URL decoding magic is needed
+// TODO: this involves a string param, check if any URL decoding magic is needed - could direct to assume single string no spaces for now?
 
 Because you set up your FriendFace header in AppComponent, the same place where the `router-outlet` tag is added, this header should automatically appear on all the routes of your app.
 
-// P11 does router links, are we going to have them make a link somewhere? e.g. make the name on a post be a router link?
+## 12. [Create Post Input Form](https://v18.angular.dev/tutorials/first-app/12-forms)
 
-# 11. 
+### 12.1 Add a method to send form data
+We'll add a `submitPost` function to the PostsService which takes everything you need to create a new post.
 
-# 12. Create Post Input Form
+### 12.2 Add the form functions to the SubmitPostComponent
+This is where we give our SubmitPostComponent code control of the form inputs.
 
-Follow the tutorial, adding the submit function code to your PostsService and the form markup and code to the ___ component.
+### 12.3 Add the form's markup to the SubmitPostComponent
+In this section we're looking specifically at the \<form> tag and what's inside it.
+Ensure that the `formGroup` property on your form tag matches the name of the formGroup we just added to the code, and that your button event matches the handler.
+
+### 12.4 Test your app's new form
+Congrats! You created a working form.
+There are other, more complex, ways to handle forms in Angular but this is a great one to have under your belt.
+
+## 13. Search
+
+We're going to skip this page for now, but feel free to revisit it and experiment if you have time later.
+
+## 14. [Add HTTP communication to your app](https://v18.angular.dev/tutorials/first-app/14-http)
+
+Add json-server to your project as instructed, but replace the content of db.json with example post objects.
+Update your PostsService to use this mock server and work through handling the asynchronocity of this new way of getting post data.
 
 
-// whack it in an existing component below the For? It needs to be somewhere straightforward
-// Starts assuming they have the buttons from the Details page one - should we whack that in the bottom of the posts list component?
+# Angular Crash Course
 
-// concept of model?
+You now have most of the knowledge you need to complete this part of the project. The steps in this task will be mostly up to you as developers. We'd recommend having a browse through the Angular documentation to see what sort of functionality is available. You will have to manage branching strategies, when to make a PR etc. yourselves.
 
-// mock server with json-server p.14
+Here are the Acceptance Criteria - items that must be implemented before you can put down Angular and move onto API work:
 
-// later, full-stack section: hook server up to own API 
-
-// NgRx would be an extension task
-### Task 3 - Redux React Tutorial - State Management
-
-   2. Set up your submit button to dispatch a dummy post to your store. Do not expect the page to be updated to display the post yet - this will be implemented in task 4.
-
-
-## Task 4 - Angular Crash Course
-
-// TODO: look at this and see what we can do in Angular
-Tutorial found [here](https://www.youtube.com/watch?v=w7ejDZ8SWv8), same one as Task 1 and 2.
-
-You now have most of the knowledge you need to complete this part of the project. The steps in this task will be mostly up to you as developers. We'd recommend reading through the rest of the tutorial where you take or leave the functionality that you want. You will have to manage branching strategies, when to make a PR etc. yourselves.
-
-Here is a list of the Acceptance Criteria - things that must be met before you can put down ANgular and move onto API work:
-* Add basically everything that you had in the [friendface-html-grad-project](https://github.com/ScottLogic/friendface-html-grad-project). Some of this can be copied across but must be written in Angular.
-  * Add UI validation to fields. // is there a good tutorial for this?
-
-  // DO the next two conflict with the author page?
+Add everything that you had in the [friendface-html-grad-project](https://github.com/ScottLogic/friendface-html-grad-project). Some of this can be copied across but must be written in Angular.
+  * Add [UI validation](https://angular.dev/tutorials/learn-angular/18-forms-validation) to your form
   * Add a sort button (you don't need to add functionality as this will be handled by the backend).
   * Add a filter button (you don't need to add functionality as this will be handled by the backend).
   * Add a like button.
 
-// TODO: update below
-* The UI must be able to call out to your backend. Use the `useEffect` hook to do this.
-  * Part 27, 28 and 30 of the tutorial show you how to do this with a mock backend. We can switch this to your real backend in the next task. It may be useful to look at the [JS Async](https://www.w3schools.com/js/js_callback.asp) pages on W3schools for this.
 
-
--------
-
-We've added a list of some steps that will be nice, but not essential, to add:
-- Unit test your __ component (pick one with a service?) This one might not be fun but knowing how to configure the Angular test bed will be handy later.
-This one could be a task in itself - add Jest with npm (?), run tests, test a component, mock a service, mock a child component. Discuss isolating things for test with mentor.
-- Encapsulate the new post form in its own component instead of keeping it directly in the posts component
-- Add a message in the posts list if there are no posts using ngIf
-- Read-up on Redux & RxJS and what sort of considerations might prompt one to use a store in an Angular app (LINK)
-Add a bit of state to... cache something? What is justifiable but easy?
-- Try changing your post list to use control flow instead of structural directives - use @ngFor instead of the *ngFor we used on p8
-- Give your app a snazy favicon, preferably an SVG
-- Allow the user to switch to dark mode (? specify how to avoid rabbithole)
-- Think about all the things you'd have to change to add an extra bit of data to each post (i.e. a new property to store in DB). Now change your service's submit method to take a postDto instead of separate parameters
-- Add eslint with typescript rules. Try customising your rules to add/remove...
+We've also added a list of items that would be nice to have, but are not essential:
+- Add a message in the posts list if there are no posts using `*ngIf`
+- Add a [wildcard route](https://angular.dev/guide/routing/common-router-tasks#setting-up-wildcard-routes) so that your app will gracefully redirect from non-existant URLs
+- Give your app a snazzy favicon
+- Try changing your post list to use control flow instead of structural directives - use @ngFor instead of the *ngFor we used on #8
