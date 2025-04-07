@@ -44,10 +44,10 @@ With regards to testing, you should fully unit test _all code in the "service" l
   - Create a repository which has a method for returning all user posts from the database. For now, we want to return the newest post at the top of the list.
   - Create a service that encapsulates the repository and provides a `getUserPosts` method.
   - Create a new controller which will provide a http `get` method which returns all user posts and uses the service above.
-  - Using your Angular frontend, call the API when your main feed component first mounts and set this into the component's state.
+  - Using your Angular frontend, edit your PostsService to call the API instead of your mock server.
 - Asynchronously post new user posts from the frontend to the database and have them appear on the screen.
   - You will need a new controller method, service method & repository method for `POST`ing new user posts back to the database. You will also want to refresh the feed list, so we can see the new post at the top of the listing.
-- Adjust the get methods above to show a specific number of posts from the database according to a drop-down value in the UI (10, 25, 50). Allow the user to specify the sort method for these user posts.
+- Adjust the get methods above to show a specific number of posts from the database according to a drop-down value in the UI. Allow the user to specify the sort method for these user posts.
 
 
 ## Extension Tasks
@@ -62,6 +62,8 @@ The extension tasks below can be quite lengthy and with you going on grad projec
 - Get freaky with the UI:
   - Use a component library (like [materialUI](https://material.angular.io/)) to jazz up your buttons, fields, navBars etc.
   - Create your own components that do awesome things.
+- Get geeky with the UI:
+  - Add ESLint to your project and see how many rules you've broken. Do you agree with them?
 - Explore automated/performance testing frameworks:
   - Add UI tests.
   - Add integration tests.
