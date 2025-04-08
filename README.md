@@ -16,7 +16,8 @@ Create a Spring API which communicates between a frontend client and database st
 ## Tasks
 
 ### Task 1 - [Angular](https://angular.dev/) or [React](https://reactjs.org/) + [Redux](https://redux.js.org/)
-This first task will involve recreating the frontend you did as part of [friendface-html-grad-project](https://github.com/ScottLogic/friendface-html-grad-project) using a framwork.
+This first task will involve recreating the frontend you did as part of [friendface-html-grad-project](https://github.com/ScottLogic/friendface-html-grad-project) using a framework.
+
 
 Check out the broken-down task list for [Angular](angular.md) or [React](react.md). 
 - Your training officer and mentor will guide you to the appropriate guide for your cohort
