@@ -39,28 +39,25 @@ Clicking the right-arrow `>` from the [tutorial home/setup page](https://v18.ang
 
 The first page of the tutorial instructs you to download a zip file of a default app. This doesn't match its own instructions and isn't what we want, so we're going to skip it and make our own.
 
-We can set up a new app in the way the Angular CLI wants you to. Open a command prompt and run:
+We can set up a new app in the way the Angular CLI wants you to.
 
-`cd C:\Dev`
+Fork this repo and clone the fork into a local folder.
 
-(where this is whichever folder you have been using for other FriendFace tasks), followed by:
+Open a command prompt from within VS Code (go to Terminal > New Terminal to bring one up). It is best to choose a "Command Prompt" terminal from the drop-down beside the + in the Terminal window, as opposed to a PowerShell terminal, since PowerShell scripts are disabled by default on Scott Logic laptops.
 
-`ng new --routing false`
+In the command prompt, run the following in the root folder of your clone:
 
-We are using the `--routing false` flag for now, although you will add routing to your project later on.
+`ng new --routing false --skip-git true`
 
-You will be presented with a series of options. The default options are fine (no to sending usage data, stylesheets as CSS, no to SSR) so you can just press Enter to accept the defaults. The only exception is when you are asked for a project name. Enter `friendface-grad-project`.
+We are using the `--routing false` flag for now, although you will add routing to your project later on. We also `skip-git` since you are already working in a Git repo.
 
-This will create a `C:\Dev\friendface-grad-project` folder containing a skeleton Angular app.
+You will be presented with a series of options. The default options are fine (no to sending usage data, no to autocomplete, stylesheets as CSS, no to SSR) so you can just press Enter to accept the defaults. The only exception is when you are asked for a project name. Enter `friendface-grad-project-ui`.
 
-Whenever you see the tutorial refer to the `first-app` folder, think of it as meaning this `friendface-grad-project` folder.
+This will create a `friendface-grad-project-ui` folder containing a skeleton Angular app.
 
-// TODO: will this happen? Do they need a "put it in git" step?
-In Visual Studio Code, open this folder (File > Open Folder). You may get a prompt asking if you want to open the associated Git repository - accept this.
+Whenever you see the tutorial refer to the `first-app` folder, think of it as meaning this `friendface-grad-project-ui` folder.
 
 Now is a good time to commit what ng new has generated so that you and your mentor can easily see what was provided and what has changed since.
-
-Note that terminal commands from this point on are most easily run from within VS Code (go to Terminal > New Terminal to bring one up). It is best to choose a "Command Prompt" terminal from the drop-down beside the + in the Terminal window, as opposed to a PowerShell terminal, since PowerShell scripts are disabled by default on Scott Logic laptops.
 
 ### 1.2 Try out the default app
 
@@ -216,8 +213,7 @@ We're going to skip this page for now, but feel free to revisit it and experimen
 Add json-server to your project as instructed, but replace the content of db.json with example post objects.
 Update your PostsService to use this mock server and work through handling the asynchronocity of this new way of getting post data.
 
-
-# Angular Crash Course
+## Post-tutorial FriendFace tasks
 
 You now have most of the knowledge you need to complete this part of the project. The steps in this task will be mostly up to you as developers. We'd recommend having a browse through the Angular documentation to see what sort of functionality is available. You will have to manage branching strategies, when to make a PR etc. yourselves.
 
@@ -229,6 +225,7 @@ Add everything that you had in the [friendface-html-grad-project](https://github
   * Add a filter button (you don't need to add functionality as this will be handled by the backend).
   * Add a like button.
 
+## Extension tasks
 
 We've also added a list of items that would be nice to have, but are not essential:
 - Add a message in the posts list if there are no posts using `*ngIf`
