@@ -66,6 +66,7 @@ The extension tasks below can be quite lengthy and with you going on grad projec
   - Check out JWT tokens and OAuth2 for guidance.
 - Get freaky with the UI:
   - Use a component library (like Material UI - [Angular](https://material.angular.io/) or [React](https://mui.com/)) to jazz up your buttons, fields, navBars etc.
+  - With your component library (or some other way), allow users to switch your UI to a dark mode.
   - Create your own components that do awesome things.
 - Get geeky with the UI:
   - Add ESLint to your project and see how many rules you've broken. Do you agree with them?

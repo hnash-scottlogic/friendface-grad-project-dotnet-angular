@@ -106,9 +106,9 @@ Use the template given for the HomeComponent in your new SubmitPostComponent. (L
 
 We'll add this component to our site in the next section.
 
-## 3. Create the application’s [PostList] component
+## 3. [Create the application’s PostList component](https://v18.angular.dev/tutorials/first-app/03-HousingLocation)
 
-### 3.1 Create the [`DisplayPostComponent`]
+### 3.1 Create the `DisplayPostComponent`
 
 Follow the tutorial. It gets you to run another `ng generate component` command. Call the new one `display-post`.
 
@@ -142,7 +142,7 @@ Create an interface called `post` (instead of `housingLocation`).
 
 ### 4.2 Add properties to the new interface
 
-Give this interface the same fields as the example post in the HTML-only version of the project: `author`, `date` and `content` (all strings).
+Give this interface the same fields as the example post in the HTML-only version of the project: `author`, `date` and `content` (all strings). You can add more fields to this interface (e.g. number of likes, icon colour hex code) as your Angular app grows in functionality.
 
 ### 4.3 Create a test [post] for your app
 
