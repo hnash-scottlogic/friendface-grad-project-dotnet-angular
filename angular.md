@@ -184,8 +184,6 @@ Follow the tutorial, creating an AuthorComponent (instead of Details) and creati
 
 Users should be able to navigate to `author/:authorName` and view only the posts authored by that person, reusing the components you created earlier.
 
-// TODO: this involves a string param, check if any URL decoding magic is needed - could direct to assume single string no spaces for now?
-
 Because you set up your FriendFace header in AppComponent, the same place where the `router-outlet` tag is added, this header should automatically appear on all the routes of your app.
 
 ## 12. [Create Post Input Form](https://v18.angular.dev/tutorials/first-app/12-forms)
