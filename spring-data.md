@@ -30,33 +30,53 @@ If you did not install MariaDB as a service, the other way to start it up is as 
 - Find MariaDB in Program Files.  
 - Use your command-line shell to run the executable `bin\mysqld.exe` (MySQL Daemon).
 
+### Installing DBeaver
+
+Let's install DBeaver. This is a universal database manager that we can use to configure MariaDB. 
+
+https://dbeaver.io/download/
+
+Make sure to download DBeaver Community and select the Windows (installer). 
+
+Simply follow the install wizard once it has finished downloading using the default install options is fine. 
+
 ### Connect to MariaDB
 
-Open IntelliJ IDEA Ultimate Edition.
+Open DBeaver.
 
-Open the "Database" toolwindow (should be in the top-right of your workspace, along the right edge). Add a new MariaDB Data Source.  
+Open the new database connection window (Should be in the top-left corner of your screen below file or you can use the shortcut Ctrl+Shift+N). 
+
+Select MariaDB from the possible database options.
 Download missing driver files if required.
 
-Test Connection to localhost:3306, with user root and with the password you specified during installation of MariaDB.
+Ensure that Server Host is localhost and your port is set to 3306
+Leave the database prompt blank for now
+Within Authentication ensure that your username is root and use your password you configured during the MariaDB setup. 
 
-Once you've confirmed that the connection works: press OK to save this Data Source. _If connection fails, try troubleshooting it using some of the hints in [failed_sql_connection.md](failed_sql_connection.md)_.
+Test Connection with the button in the bottom left of the pop-up window and you should see a Connected window displaying your MariaDB server and driver version
+
+If you get stuck at any stage you can follow [this tutorial](https://dbeaver.com/docs/dbeaver/Create-Connection/) on the DBeaver official page 
 
 ## Provisioning a database
 
-Assuming you've successfully setup a Data Source in IntelliJ: let's make our first database schema and tables.
+Assuming you've successfully setup a Data Source in DBeaver: let's make our first database schema and tables.
 
-Use the Database toolwindow in IntelliJ, and connect to your Data Source. Add a new schema, `friendface` like so:
+You should see your localhost connection within the Database Navigator (Should be to the left of your window)
+If you expand this connection you should be greeted by a 'Databases' folder containing an existing sys database 
 
-```sql
-create schema friendface charset utf8mb4 collate utf8mb4_unicode_ci;
-```
-
-There's no user interface to choose charset and collation, so we'll have to type the query manually.
+Right clicking on our Databases folder or using alt+insert will bring up a "Create database" tool window
+Name your new database "friendface" and ensure the charset is set to utf8mb4 and collation is utf8mb4_unicode_ci
 
 ### Add a table
 
-Let's add our first table, `users`. This should be possible from the UI. Specify columns such that you create a table like this:
+Let's add our first table, `users`. This should be possible from either the DBeaver GUI or SQL console. 
+For adding tables using the GUI you can use the [following](https://dbeaver.com/docs/dbeaver/New-Table-Creation/) however we will be using the DBeaver SQL console for this tutorial. 
 
+You can open the SQL terminal either through rick clicking on your database within the Database Navigator window then following 'SQL Editor' -> 'Open SQL Console' or by clicking on your database and using the shortcut (Ctrl+Alt+Enter). 
+
+Within this window we can type sql queries for the database and run them either by pressing the run button to the left of the window or by using (Ctrl+Enter)
+
+Use the following query to create our first table:
 ```sql
 create table users
 (
@@ -64,10 +84,11 @@ create table users
     primary key
 );
 ```
+If we now refresh our database (either through the right click menu or F5), we should now see a new table called users has been created. 
 
 ## Add some data
 
-Now click the "QL" button to get a console into which to write SQL queries.
+Return to the sql terminal.
 
 Insert some users like so:
 
