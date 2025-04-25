@@ -72,7 +72,7 @@ Name your new database "friendface" and ensure the charset is set to utf8mb4 and
 Let's add our first table, `users`. This should be possible from either the DBeaver GUI or SQL console. 
 For adding tables using the GUI you can use the [following](https://dbeaver.com/docs/dbeaver/New-Table-Creation/) however we will be using the DBeaver SQL console for this tutorial. 
 
-You can open the SQL terminal either through rick clicking on your database within the Database Navigator window then following 'SQL Editor' -> 'Open SQL Console' or by clicking on your database and using the shortcut (Ctrl+Alt+Enter). 
+You can open the SQL terminal either through right clicking on your database within the Database Navigator window then following 'SQL Editor' -> 'Open SQL Console' or by clicking on your database and using the shortcut (Ctrl+Alt+Enter). 
 
 Within this window we can type sql queries for the database and run them either by pressing the run button to the left of the window or by using (Ctrl+Enter)
 
