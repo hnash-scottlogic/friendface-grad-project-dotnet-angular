@@ -280,7 +280,7 @@ You may eventually use Postman to manage and save these requests. It is useful t
 
 Now would be a good time to install a UNIX environment. Ideally [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10), otherwise Git for Windows: https://gitforwindows.org/
 
-Git for Windows provides a good shell but only a basic terminal. I recommend [Microsoft Terminal](https://www.microsoft.com/en-us/p/windows-terminal-preview/9n0dx20hk701?activetab=pivot:overviewtab). You will need to upgrade Windows for this (use the installer in "System Requirements"), but it's worth it. Otherwise, [Cmder](https://cmder.net/) is a popular terminal.
+Git for Windows provides a good shell but only a basic terminal. I recommend [Microsoft Terminal](https://www.microsoft.com/en-us/p/windows-terminal-preview/9n0dx20hk701?activetab=pivot:overviewtab). You will need to upgrade Windows for this (use the installer in "System Requirements"), but it's worth it. Otherwise, [Cmder](https://cmder.app/) is a popular terminal.
 
 
 
