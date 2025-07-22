@@ -2,13 +2,13 @@
 
 ## Project Goal
 
-Create a Spring API which communicates between a frontend client and database storage.
+Create a Spring or .NET API which communicates between a frontend client and database storage.
 
 ## Taught Skills
 
 - Angular or React + Redux basics
 - Fundamentals of HTTP-based REST API
-- Introduction to Spring
+- Introduction to Spring or .NET Web API
 - Relational Database
 - Client, Server & Database responsibilities
 - Controllers, Services & Repositories
@@ -23,15 +23,22 @@ Check out the broken-down task list for [Angular](angular.md) or [React](react.m
 - Your training officer and mentor will guide you to the appropriate guide for your cohort
 
 
-### Task 2 - [Spring](https://spring.io/), [Maven](https://maven.apache.org/) & [Swagger](https://swagger.io/)
+### Task 2 - Backend - Java ([Spring](https://spring.io/) with [Maven](https://maven.apache.org/)) or .NET ([.NET Web API](https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-8.0) with [.NET CLI](https://learn.microsoft.com/en-us/dotnet/core/tools/)) & [Swagger](https://swagger.io/)
 
-The second task is to revisit some Java & Maven principles to set up your development environment and project structure for a Spring API.
+The second task is to revisit some Java/Spring & Maven or .NET principles to set up your development environment and project structure for an API.
 
-- Follow the tutorial for setting up the project through [Maven](maven.md).
-- Follow the tutorial for [Spring](spring.md).
-- Follow the tutorial for [Spring Data](spring-data.md).
-- Follow the tutorial for [Swagger](swagger.md).
-  - Note Swagger provides you with an auto-generated ui for interacting with your API code. It is a useful tool for visualising what your code exposes and for directly calling the api methods from a web browser.
+- If using Java:
+  - Follow the tutorial for setting up the project through [Maven](maven.md).
+  - Follow the tutorial for [Spring](spring.md).
+  - Follow the tutorial for [Spring Data](spring-data.md).
+  - Follow the tutorial for [Swagger](swagger.md).
+- If using .NET:
+  - Follow the tutorial for setting up the project through [.NET CLI](dotnet.exe.md).
+  - Follow the tutorial for [.NET Web API](dotnet-webapi.md).
+  - Follow the tutorial for [Entity Framework](entity-framework.md).
+  - Follow the tutorial for [Swagger (.NET)](swagger-dotnet.md).
+
+__Note__ Swagger provides you with an auto-generated ui for interacting with your API code. It is a useful tool for visualising what your code exposes and for directly calling the api methods from a web browser.
 
 ### Tasks 3 - FriendFace
 
@@ -61,7 +68,11 @@ Well done for completing the tasks! You now have a fully functioning, fully test
 
 The extension tasks below can be quite lengthy and with you going on grad project soon, you may only complete 1 or 2 max. Now is the time to explore something you have an interest in learning more about. Pick up an extension task, or go off-road and look into anything you'd like.
 
-- Read through the content in [annotations](annotations.md) - this is a deep dive into how annotations work behind the scenes.
+- Read through the content in [Java annotations](annotations.md) or [.NET attributes](dotnet-attributes.md) - this is a deep dive into how annotations work behind the scenes.
+- (.NET only) Learn how dependency injection works:
+  - Explore the built-in [DI container](https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/dependency-injection?view=aspnetcore-8.0)
+  - Understand service lifetimes: [Singleton, Scoped, Transient](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-8.0#service-lifetimes)
+  - Try configuring and injecting your own services
 - Add user login functionality:
   - Check out JWT tokens and OAuth2 for guidance.
 - Get freaky with the UI:
