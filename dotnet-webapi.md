@@ -54,7 +54,7 @@ You will see the following on the terminal:
 ```
 Building...
 info: Microsoft.Hosting.Lifetime[14]
-      Now listening on: http://localhost:5155
+      Now listening on: http://localhost:5080
 info: Microsoft.Hosting.Lifetime[0]
       Application started. Press Ctrl+C to shut down.
 info: Microsoft.Hosting.Lifetime[0]
@@ -67,7 +67,7 @@ info: Microsoft.Hosting.Lifetime[0]
 
 The log line detailing "Now listening on: ..." will indicate the address and port we can access the application. You can configure this in `GradTraining.FriendFaceAPI\Properties\launchSettings.json`.
 
-Visit http://localhost:5155 in your web browser; you should see the string `Hello World!` returned.
+Visit http://localhost:5080 in your web browser; you should see the string `Hello World!` returned.
 
 ### Accept a web request
 
@@ -123,7 +123,7 @@ app.MapGet("/", () => "Hello World!");
 app.Run();
 ```
 
-Run the application like before, and you will now see that on visiting http://localhost:5155/Greetings in your web browser; you should see the string `Sup` returned.
+Run the application like before, and you will now see that on visiting http://localhost:5080/Greetings in your web browser; you should see the string `Sup` returned.
 
 ## Add a parameterised endpoint
 
@@ -145,8 +145,8 @@ public ActionResult<string> LocalisedGreeting(string locale)
 ```
 Redeploy your API, and try visiting these URLs in your browser:
 
-http://localhost:5155/Greetings/fr
-http://localhost:5155/Greetings/en
+http://localhost:5080/Greetings/fr
+http://localhost:5080/Greetings/en
 
 ## Add an endpoint that returns a data class as JSON
 
@@ -163,7 +163,7 @@ We have written this record type as a lightweight data model. Records automatica
 - A constructor that sets `Name`.
 - Value-based equality and built-in `ToString()` that will be useful for logging and debugging.
 
-Note: this is not a POCO class, nor registered with the dependency injector.
+Note: this is not a Plain Old Class Object class (POCO), nor registered with the dependency injector.
 
 We will use this to demonstrate how we can return a .NET object from a controller, and .NET will _serialise_ that object into a JSON string.
 
@@ -182,7 +182,7 @@ public ActionResult<Employee> EmployeeOfTheMonth()
 This endpoint returns an `Employee` object, whose name is set to the username of your computer.  
 Now redeploy, and visit:
 
-http://localhost:5155/Greetings/employee
+http://localhost:5080/Greetings/employee
 
 You should see a JSON object:
 
@@ -206,7 +206,7 @@ ASP.NET Core’s middleware detects that you're returning an object (e.g., Emplo
 - Serialises the object to JSON using the configured JSON serialiser.
 - Writes it to the response body.
 
-Now it's becoming evident how much boilerplate code we are freed from writing.
+Now it's becoming evident how much boilerplate code we are freed from writing through the use of this framework.
 
 ## Accept a payload
 
@@ -225,7 +225,7 @@ This endpoint accepts an Employee, inspects its name, and returns a string, gree
 We'll need something more powerful than the address bar of our web browser to test this.
 
 ```bash
-curl 'http://localhost:5155/Greetings/welcome' \
+curl 'http://localhost:5080/Greetings/welcome' \
 -H 'Content-Type: application/json' \
 -d '{
   "name": "Joshua Bloch"
@@ -242,7 +242,7 @@ You may eventually use Postman to manage and save these requests. It is useful t
 
 Now would be a good time to install a UNIX environment. Ideally [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10), otherwise Git for Windows: https://gitforwindows.org/
 
-Git for Windows provides a good shell but only a basic terminal. I recommend [Microsoft Terminal](https://www.microsoft.com/en-us/p/windows-terminal-preview/9n0dx20hk701?activetab=pivot:overviewtab). You will need to upgrade Windows for this (use the installer in "System Requirements"), but it's worth it. Otherwise, [Cmder](https://cmder.app/) is a popular terminal.
+Git for Windows provides a good shell but only a basic terminal. We recommend [Microsoft Terminal](https://www.microsoft.com/en-us/p/windows-terminal-preview/9n0dx20hk701?activetab=pivot:overviewtab). You will need to upgrade Windows for this (use the installer in "System Requirements"), but it's worth it. Otherwise, [Cmder](https://cmder.app/) is a popular terminal.
 
 ### Once curl is installed
 
@@ -377,7 +377,7 @@ We are constructing `EmployeeOfTheMonthService` ourselves, because we are the on
 Run your application, then try this curl command:
 
 ```bash
-curl http://localhost:5155/Greetings/employee
+curl http://localhost:5080/Greetings/employee
 ```
 
 The GreetingController should return uppercase output this time:
@@ -428,7 +428,7 @@ builder.Services.AddTransient(serviceProvider =>
 Redeploy the application and attempt to use the endpoint again:
 
 ```bash
-curl http://localhost:5155/Greetings/employee
+curl http://localhost:5080/Greetings/employee
 ```
 
 You should see the log line added to the console:
@@ -455,4 +455,4 @@ You've now learned the basics of:
 - Invoking HTTP APIs via curl
       Testing your endpoints using tools like curl, with JSON request bodies and HTTP verbs.
 
-Next: let's play with databases!
+Next: let's play with [databases](entity-framework.md)!

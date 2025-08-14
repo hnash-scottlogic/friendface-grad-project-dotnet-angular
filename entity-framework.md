@@ -14,6 +14,8 @@ Moreover, your code becomes database-agnostic, so you can switch between differe
 
 See [MySQL instructions for Java task](spring-data.md#installing-a-database).  Alternatively, you can replicate using docker (use an appropriate password):
 
+If using Docker install following [these instructions](https://scottlogic.atlassian.net/wiki/spaces/ITSupport/pages/3853615116/Docker+Desktop).
+
 ```bash
 docker run -d \
   --name mariadb \
@@ -31,7 +33,7 @@ Connect with the password we used above:
 docker exec -it mariadb mariadb -uroot -p
 ```
 
-Create the same database and tables as per the Java task example:
+Create the database and tables:
 ```sql
 USE friendface;
 
@@ -46,12 +48,12 @@ We'll now have to setup our .NET application to connect to the database, so that
 
 ## Install Entity Framework Packages
 
-We need to add `Entity Framework` and a good `MySQL` connector package to our project:
+We need to add `Entity Framework` and a good `MySQL` connector package to our project. We are specifing the version here as without it the versions for dotnet 9 will be installed and not work for us (as of 14/8/25):
 
 ```bat
 cd GradTraining.FriendFaceAPI
-dotnet add package Microsoft.EntityFrameworkCore
-dotnet add package Pomelo.EntityFrameworkCore.MySql
+dotnet add package Microsoft.EntityFrameworkCore -v 8.0.3
+dotnet add package Pomelo.EntityFrameworkCore.MySql -v 8.0.3
 ```
 
 The first package, `Microsoft.EntityFrameworkCore`, provides features that allow your application to access a database using familiar C# programming styles. Specifically, it enables the use of LINQ queries, entity tracking, migrations, and model validation.
@@ -63,6 +65,7 @@ Since we're using MariaDB, we install the popular provider `Pomelo.EntityFramewo
 ### Create data model and database context classes
 
 We will create a POCO class representing rows in our `Users` data table. We will create an autoproperty for its only field `username`, and place this class within our "Models" folder:
+*If you're unsure what an autoproperty is, now is a great time to investigate and find out*
 
 ```cs
 using System.ComponentModel.DataAnnotations;
@@ -77,8 +80,6 @@ public class User
 }
 
 ```
-
-_Note_ that we are not using the normal conventions for table name and table key so must specify them via annotations (because we are reusing the example from the Java exercise).
 
 We will create a data context for the database, within a new "Data" folder. Add an autoproperty for the `Users` table by using the `DbSet<User>` type:
 
@@ -106,7 +107,9 @@ using Pomelo.EntityFrameworkCore.MySql.Infrastructure;
 using GradTraining.FriendFaceAPI.Data;
 ```
 
-Add the database context to our builder (before `builder.Build()` is called):
+Add the database context to our builder (before `builder.Build()` is called) using [DbContext](https://learn.microsoft.com/en-us/ef/core/dbcontext-configuration/):
+
+*It is worthwhile to read about and gain an understanding of what DbContext is before proceeding*
 
 ```cs
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -156,7 +159,7 @@ public class UsersController(FriendFaceContext friendFaceContext) : ControllerBa
 }
 ```
 
-Visit http://localhost:5155/Users in your web browser.
+Visit http://localhost:5080/Users in your web browser.
 
 You should see a JSON list returned, documenting our two hobbits.
 
@@ -185,3 +188,5 @@ Try to replicate some errors to have visibility on how they will be shown. Any o
 - Shutdown the SQL server.
 - Remove the `[Table]` or `[Key]` annotations from the `User` class.
 - Remove the context initialisation from `Program.cs`.
+
+Now lets move on to implementing the [Swagger Front-End](swagger-dotnet.md)

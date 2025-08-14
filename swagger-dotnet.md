@@ -39,7 +39,7 @@ if (app.Environment.IsDevelopment()) // only in dev mode
 app.Run();
 ```
 
-Redeploy the debug build and test the endpoint at http://localhost:5155/swagger.
+Redeploy the debug build and test the endpoint at http://localhost:5080/swagger.
 Here you should be able to see the endpoints you have created.
 
 Have a play around with this UI. You can actually call your application from this webpage! Call your `GET /Users` endpoint

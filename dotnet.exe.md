@@ -133,7 +133,7 @@ We can then remove these settings from `GradTraining.Attributes.csproj` to use t
 
 ### Set common package properties
 
-We can also enable [Central Package Management](https://learn.microsoft.com/en-us/nuget/consume-packages/Central-Package-Management) so that subprojects alias the common and consistent version of third party packages. Create a `Directory.packages.props` file in the solution folder with the following content:
+We can also enable [Central Package Management](https://learn.microsoft.com/en-us/nuget/consume-packages/Central-Package-Management) so that subprojects alias the common and consistent version of third party packages. Create `Directory.packages.props` via the dotnet command `dotnet new packagesprops` file in the solution folder with the following content:
 
 ```xml
 <Project>
@@ -225,33 +225,12 @@ First, copy over the `<ItemGroup>` block to `Directory.packages.props` and then 
 </Project>
 ```
 
-Next we can remove the version attributes from the csproj:
+Next we can remove the following version attributes from the csproj:
 
 ```xml
-<Project Sdk="Microsoft.NET.Sdk">
-
-  <PropertyGroup>
-    <!-- remove these 3 -->
-    <!--<TargetFramework>net8.0</TargetFramework>-->
-    <!--<ImplicitUsings>enable</ImplicitUsings>-->
-    <!--<Nullable>enable</Nullable>-->
-
-    <IsPackable>false</IsPackable>
-    <IsTestProject>true</IsTestProject>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <PackageReference Include="coverlet.collector" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" />
-    <PackageReference Include="xunit" />
-    <PackageReference Include="xunit.runner.visualstudio" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Using Include="Xunit" />
-  </ItemGroup>
-
-</Project>
+<TargetFramework>net8.0</TargetFramework>
+<ImplicitUsings>enable</ImplicitUsings>
+<Nullable>enable</Nullable>
 ```
 
 Add the test project to our solution:
@@ -302,3 +281,5 @@ Multi-project .NET solutions make most sense when all projects are logically par
 ## Next
 
 You've completed the dotnet task! Make a PR with what you have achieved. Leave the Attributes project in as you may need it for an extension task.
+
+After your PR has been reviewed proceed to the next tutorial [.NET Web API](dotnet-webapi.md).
