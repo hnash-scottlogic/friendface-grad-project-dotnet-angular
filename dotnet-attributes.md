@@ -4,6 +4,8 @@ Attributes in .NET (C#) are metadata attached to code elements — such as class
 
 They do not execute logic directly, but tools like the compiler, runtime, and libraries can read them via reflection and act accordingly.
 
+It is worth looking up what reflection is in dotnet once you have gotten to the "Searching for Attribute files". It's also worth discussing with your mentor where and when you would/wouldn't use it.
+
 ```cs
 [Obsolete]
 public class MyOldClass
@@ -27,8 +29,8 @@ public class ObsoleteAttribute : Attribute
 Trivia:
 
 - `Obsolete` is syntactic sugar for `ObsoleteAttribute`
-  - You can use `[ObsoleteAttribute]` as the attribute (don't, use `[Obsolete]`, the short form)
-- It's a valid class too; you can implement it (don't)
+  - You can use `[ObsoleteAttribute]` as the attribute (don't, as you can use `[Obsolete]`, the short form)
+- It's a valid class too; you can implement it but you don't need to for this exercise
 
 So far what we've seen is equally possible with a normal, empty interface. This is called a marker interface. For example:
 
@@ -120,12 +122,12 @@ If you have a reference to the class which has an attribute, you can retrieve va
 
 ```cs
 Type mainType = typeof(Main);
-        
+
 // check if the attribute is applied
 if (Attribute.IsDefined(mainType, typeof(AuthorAttribute)))
 {
     var authorAttr = (AuthorAttribute?)Attribute.GetCustomAttribute(mainType, typeof(AuthorAttribute));
-    
+
     if (authorAttr != null)
     {
         string authorName = authorAttr.Name;
@@ -138,7 +140,7 @@ The more reflection we use, the less type-safety (and performance) we have. But 
 
 ## Searching for attribute classes
 
-In .NET, we can use reflection to search for attributed classes by scanning through assemblies to find types decorated with a specific attribute:
+In .NET, we can use reflection to search for attributed classes by scanning through assemblies (the compiled .exe or .dll files) to find types decorated with a specific attribute:
 
 ```cs
 // Get current assembly
@@ -158,7 +160,7 @@ foreach (var type in attributedTypes)
 
 You can scan any loaded Assembly, not just the executing one.
 
-You can limit this to specific namespaces like so:
+You can limit this to specific namespaces (namespaces are how C# programs are organised) like so:
 
 ```cs
 var targetNamespace = "Friendface.Attributes";
@@ -250,7 +252,7 @@ foreach (var type in attributedTypes)
 }
 ```
 
-We have a class (`Task`).  How do we run `new Task()`?
+We have a class (`Task`). How do we run `new Task()`?
 
 ```cs
 var instance = Activator.CreateInstance(type);
@@ -309,6 +311,7 @@ Make two new class libraries:
 - `GradTraining.Attributes.Product`
   - classes attributed with `[Component]` should reside here
 - `GradTraining.Attributes.Framework`
+
   - classes which _discover_ components and _implement_ scheduling, should reside here
 
 - Make a `ComponentAttribute` type
@@ -371,7 +374,7 @@ public delegate void Logger(string message);
 
 This creates a type named `Logger`, which represents any method that takes a single string parameter and returns void.
 
-In .NET, `delegates` are fist-class citizens, which makes them perfect for creating flexible, pluggable APIs. You don't need to implement an interface to use this logger - any compatible method or lambda can be assigned directly to it.
+In .NET, `delegates` are first-class citizens (meaning its another out of the box type we can pass to any method like a string or integer) which are an object that holds a reference to a method. This makes them perfect for creating flexible, pluggable APIs. You don't need to implement an interface to use this logger - any compatible method or lambda can be assigned directly to it.
 
 ```cs
 Logger logger;
@@ -393,7 +396,12 @@ logger = delegate(string message)
 };
 ```
 
+A delegate is a concept that encompasses anonymous functions that you use lambdas as a shortcut syntax for (ie => {}). These lambdas are a type of programming concept called closures in general computing science.
+
+Almost all the time you will be using delegates in client work is with lambdas but it's worth understanding what you can do with that.
+
 Because the Logger delegate matches any method with the signature `void(string)`, it's extremely flexible. For instance, you can:
+
 - Use existing methods without modifying them (e.g., `Console.WriteLine`)
 - Pass in different logging strategies at runtime
 - Unit test behavior without needing concrete classes
