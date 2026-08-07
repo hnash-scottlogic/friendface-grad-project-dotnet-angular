@@ -14,7 +14,7 @@ Things to note:
 
 2. Install VS Code.
    If it is not already installed, you can install Visual Studio Code from the Company Portal.
-   You should then install the Angular Language Service in VS Code from the Extensions section (the logo of square blocks in the VS Code Activity Bar). ESLint, Prettier and GitLens are recommended as well.
+   You should then install the Angular Language Service in VS Code from the Extensions section (the logo of square blocks in the VS Code Activity Bar). [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint), [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) and [GitLens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens) are recommended as well.
 
 3. Install Angular v20 + CLI - Open Command Prompt (in any location) and run `npm install -g @angular/cli@20`. Note the `@20` appended onto the command. This tells npm to get the latest available `20.x` version of the `@angular/cli` package. ([npm](https://en.wikipedia.org/wiki/Npm) is a package manager for node)
 
