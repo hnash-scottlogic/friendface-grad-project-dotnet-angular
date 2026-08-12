@@ -10,17 +10,17 @@ Things to note:
 ## Setting up for Angular development
 
 1. Install Node.js - a JavaScript runtime environment which allows us to run JS outside of a browser and gives much nicer debug information.
-   Angular v20 is compatible with Node.js versions 20, 22 and 24, so we'll install Node.js v22. This is available on the Scott Logic [Company Portal](https://scottlogic.atlassian.net/wiki/spaces/ITSupport/pages/3612475407/Install+Software+from+Company+Portal). In the Apps section, install "Node.js 22 LTS".
+   Angular v22 is compatible with Node.js versions 22, 24 and 26, so we'll install Node.js v24. This is available on the Scott Logic [Company Portal](https://scottlogic.atlassian.net/wiki/spaces/ITSupport/pages/3612475407/Install+Software+from+Company+Portal). In the Apps section, install "Node.js 24 LTS".
 
 2. Install VS Code.
    If it is not already installed, you can install Visual Studio Code from the Company Portal.
-   You should then install the Angular Language Service in VS Code from the Extensions section (the logo of square blocks in the VS Code Activity Bar). [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint), [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) and [GitLens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens) are recommended as well.
+   You should then install the [Angular Language Service](https://marketplace.visualstudio.com/items?itemName=Angular.ng-template) in VS Code from the Extensions section (the logo of square blocks in the VS Code Activity Bar). [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint), [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) and [GitLens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens) are recommended as well.
 
-3. Install Angular v20 + CLI - Open Command Prompt (in any location) and run `npm install -g @angular/cli@20`. Note the `@20` appended onto the command. This tells npm to get the latest available `20.x` version of the `@angular/cli` package. ([npm](https://en.wikipedia.org/wiki/Npm) is a package manager for node)
+3. Install Angular v22 + CLI - Open Command Prompt (in any location) and run `npm install -g @angular/cli@22`. Note the `@22` appended onto the command. This tells npm to get the latest available `22.x` version of the `@angular/cli` package. ([npm](https://en.wikipedia.org/wiki/Npm) is a package manager for node)
 
 4. Add npm location to path
 
-   The `@angular/cli` package should have been installed in the folder `C:\Users\%USERPROFILE%\AppData\Roaming\npm`. Add this folder to the Windows environment variable called PATH. When you type commands into a command prompt, Windows searches all the locations in your PATH for a file matching the first word in your command.
+   The `@angular/cli` package should have been installed in the folder `C:\Users\%USERPROFILE%\AppData\Roaming\npm\node_modules`. Add this folder to the Windows environment variable called PATH. When you type commands into a command prompt, Windows searches all the locations in your PATH for a file matching the first word in your command.
 
    Press the Windows key on your keyboard and type in and run "Edit environment variables for your account". In the top pane, select the PATH row and click Edit. Add an entry in the table with value `%USERPROFILE%\AppData\Roaming\npm`. Click OK in both windows to save & close.
 
@@ -47,10 +47,9 @@ The `skip-git` flag is being used since the project is already in a Git reposito
 
 You will be presented with a series of options. Name the project `friendface-grad-project-ui` and then continue with the default options by pressing Enter
 
-- `Zoneless: No`
 - `Stylesheet format: CSS`
 - `Server-Side Rendering: No`
-
+- `Ai Tools: None`
 This will create a `friendface-grad-project-ui` folder containing a skeleton Angular app.
 
 Set the current directory to `friendface-grad-project-ui` and run the app using `npm run start`. The site will be available locally at <http://localhost:4200/> once up and running.
@@ -59,19 +58,15 @@ Now is a good time to commit what `ng new` has generated so that you and your me
 
 You should at least make one separate commit per numbered section going forwards.
 
-## 2. Replace test runner Karma/Jasmine with Jest
+## 2. Replace test runner vitest with Jest
 
-[Karma is now officially deprecated](https://github.com/karma-runner/karma#karma-is-deprecated-and-is-not-accepting-new-features-or-general-bug-fixes) so these instructions uninstall Karma, install a great alternative ([Jest](https://jestjs.io/)) and then update the configuration files.
+As of angular 21 [karma has been removed and officially replaced by vitest](https://blog.angular.dev/announcing-angular-v21-57946c34f14b#:~:text=action-,Vitest%20as%20the%20new%20default) however jest is a much more commonly used testing framework and therefore thoroughly tested, this section will show you how to stop using vitest, install ([Jest](https://jestjs.io/)) and then update the configuration files.
 
 - Stop the server by pressing `Ctrl+C` in the console. It's good practice to do this when changing dependencies or configuration files
 
-- Uninstall Karma / Jasmine
+- Install Jest and Zone
 
-  `npm uninstall @types/jasmine jasmine-core karma karma-chrome-launcher karma-coverage karma-jasmine karma-jasmine-html-reporter`
-
-- Install Jest
-
-  `npm install --save-dev jest @types/jest jest-preset-angular`
+  `npm install --save-dev jest @types/jest jest-preset-angular jest-environment-jsdom zone.js`
 
 - Create a `jest.config.js` file in the project root (`/friendface-grad-project-ui/`):
 
@@ -104,9 +99,10 @@ You should at least make one separate commit per numbered section going forwards
   ```
 
 - In `tsconfig.json`, add `"esModuleInterop": true` to the `compilerOptions`
-- In `tsconfig.spec.json`, replace `"types": ["jasmine"]` with `"types": ["jest"]`
+- In `tsconfig.spec.json`, replace `["types": "vitest/globals]"` with `["types": "jest"]`
 - In `package.json`, replace `"test": "ng test"` with `"test": "jest"`
 - Use `npm run test` to ensure that unit tests are successfully running with Jest
+- You might find that the test `"should render title"` fails, this can be resolved by adding `fixture.detectChanges();` directly above `await fixture.whenStable();`
 
 ## 3. Create a Header component
 
