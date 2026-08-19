@@ -114,7 +114,7 @@ Add the following dependencies to `friendface-web`'s `pom.xml`:
 <dependency>
   <groupId>org.mariadb.jdbc</groupId>
   <artifactId>mariadb-java-client</artifactId>
-  <version>2.5.2</version>
+  <version>3.5.10</version>
 </dependency>
 ```
 

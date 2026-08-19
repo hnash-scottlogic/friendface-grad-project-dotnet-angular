@@ -154,7 +154,7 @@ Add this `<properties/>` section into the `<project/>` node of your root `pom.xm
 
 ```xml
   <properties>
-    <junit-jupiter-version>5.5.2</junit-jupiter-version>
+    <junit-jupiter-version>6.1.3</junit-jupiter-version>
   </properties>
 ```
 
@@ -227,14 +227,14 @@ Modify the root `pom.xml`; add this inside the `<project/>` node:
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-surefire-plugin</artifactId>
-          <version>2.22.1</version>
+          <version>3.5.4</version>
         </plugin>
       </plugins>
     </pluginManagement>
   </build>
 ```
 
-Any child project that uses the `maven-surefire-plugin` (this is the standard Maven plugin for running tests), will be advised to use version 2.22.1 (unless the child overrides this).
+Any child project that uses the `maven-surefire-plugin` (this is the standard Maven plugin for running tests), will be advised to use version 3.5.4 (unless the child overrides this).
 
 In this particular case, we do not need to add a section in our child project to _explicitly_ ask for the maven-surefire-plugin to be installed:
 
@@ -254,7 +254,7 @@ Because we get this for free by virtue of having `<packaging>jar</packaging>`. S
 
 ## It goes to 11
 
-We haven't specified which Java version we want. Maven will default to 1.5, which is no bueno. A developer may override this in her IntelliJ settings, but her team won't benefit from that. We want Maven to be in charge of versions, since pom.xml is the only build config that we share with our team.
+We haven't specified which Java version we want. Because defaults can vary by toolchain and environment, it's best not to rely on them. Instead, we should define versions in Maven, since pom.xml is the shared build configuration for the whole team.
 
 Let's treat ourselves to some semi-recent Java language features (`var`) and Java Base Libary APIs (`List.of()`).
 
@@ -264,18 +264,18 @@ Modify the root `pom.xml`; add this inside the `/project/build/pluginManagement/
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-compiler-plugin</artifactId>
-          <version>3.8.1</version>
+          <version>3.14.1</version>
           <configuration>
-            <release>11</release>
+            <release>21</release>
           </configuration>
         </plugin>
 ```
 
-This configures Maven's (Java) compiler, such that this Maven project targets JDK 11, the latest LTS release (and therefore the newest version that our customers would be comfortable using).
+This configures Maven's (Java) compiler, such that this Maven project targets JDK 21, a current LTS release.
 
 Click "Import Changes" if IntelliJ prompts you, and it will update the Java language level in each IntelliJ modules to match that in the Maven project that it tracks.
 
-Incidentally: why version 3.8.1?  
+Incidentally: why version 3.14.1?  
 Maybe there's a newer version available. Lookup `maven-compiler-plugin` on https://search.maven.org/ and see if we can do better.
 
 ## Test-drive
