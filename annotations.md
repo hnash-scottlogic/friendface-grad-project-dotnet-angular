@@ -108,7 +108,7 @@ class Proprietary {
 }
 ```
 
-Side-note: we cannot use a real Date type here. Annotation parameters are restricted to constants of specific types (primitives, String, Class literals, enum constants, annotations, and arrays of those types).
+Side-note: we cannot use a real Date type here. Annotation parameters are restricted to constants of specific types (primitives, String (as long as they are initialized with constant values), Class literals, enum constants, annotations, and arrays of those types).
 
 #### Retrieving annotation values
 
