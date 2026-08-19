@@ -216,10 +216,10 @@ Let's fix the dialect problem first, so we can read the real error.
 
 #### Iterating on the problem
 
-Let's tell Hibernate to talk using a MariaDB 10.3 dialect. Add this line to your `application.yml`:
+Let's tell Hibernate to talk using a MariaDB dialect. Add this line to your `application.yml`:
 
 ```yml
-spring.jpa.properties.hibernate.dialect: org.hibernate.dialect.MariaDB103Dialect
+spring.jpa.properties.hibernate.dialect: org.hibernate.dialect.MariaDBDialect
 ```
 
 Redeploy. With the first problem solved (unknown dialect), we should get closer to the heart of the error. Perhaps you'll get something like this (I've paraphrased a bit):
@@ -329,7 +329,7 @@ public class User {
 }
 ```
 
-When importing: prefer `javax.persistence` packages over `org.hibernate`, because `javax.persistence` is less implementation-specific. The moment we use Hibernate-specific functionality, we get locked in to Hibernate as our JPA implementation (and denies us the freedom to move to competing implementations like EclipseLink).
+When importing: prefer `jakarta.persistence` packages over `org.hibernate`, because `jakarta.persistence` is less implementation-specific. The moment we use Hibernate-specific functionality, we get locked in to Hibernate as our JPA implementation (and denies us the freedom to move to competing implementations like EclipseLink).
 
 We use `@Table` to specify which database table this class maps to.
 
@@ -408,7 +408,7 @@ spring.datasource:
 spring.jpa:
   hibernate.ddl-auto: validate
   properties.hibernate:
-    dialect: org.hibernate.dialect.MariaDB103Dialect
+    dialect: org.hibernate.dialect.MariaDBDialect
 ```
 
 Now let's add a few more properties, inside `spring.jpa.properties.hibernate`:
