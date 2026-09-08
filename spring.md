@@ -14,11 +14,11 @@ Fill in the Spring Initializr form.
 
 - Project: Maven
 - Language: Java
-- Spring Boot: 2.2.2
+- Spring Boot: 4.1.0
   - Or whatever the latest non-snapshot release is
 - Group: `com.scottlogic.grad-training`
 - Artifact: `friendface-web`
-  - Options: Java 11
+  - Options: Java 21
 - Dependencies: Web
 
 Hit Download, and explore the .zip file that it generates for you.
@@ -33,7 +33,7 @@ There's a problem. It already has a parent (`org.springframework.boot:spring-boo
 
 What does `spring-boot-starter-parent` do?
 
-https://search.maven.org/artifact/org.springframework.boot/spring-boot-starter-parent/2.2.2.RELEASE/pom
+https://search.maven.org/artifact/org.springframework.boot/spring-boot-starter-parent/4.1.0/pom
 
 For the most part, it recommends versions of libraries you might want (for logging, or building JSON strings). It recommends configurations for Maven plugins (e.g. to compile and package your projects).
 
@@ -47,7 +47,7 @@ Put this in the `<project/>` node of the root `pom.xml`:
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>2.2.2.RELEASE</version>
+    <version>4.1.0</version>
     <relativePath/> <!-- lookup parent from repository -->
   </parent>
 ```
@@ -60,7 +60,7 @@ Delete from the root `pom.xml` the `<dependencyManagement/>` and `<pluginManagem
 
 Delete the properties `project.build.sourceEncoding` and `junit-jupiter-version` from the root `pom.xml`. `spring-boot-starter-parent` gives us those properties already.
 
-Add a property `<java.version>11</java.version>` to the root `pom.xml`. Spring Boot uses this variable to configure the `maven-compiler-plugin`.
+Add a property `<java.version>21</java.version>` to the root `pom.xml`. Spring Boot uses this variable to configure the `maven-compiler-plugin`.
 
 #### Add the friendface-web Maven project
 

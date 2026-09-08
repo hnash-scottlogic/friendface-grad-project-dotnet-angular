@@ -108,7 +108,7 @@ class Proprietary {
 }
 ```
 
-Side-note: we cannot use a real Date type here, because annotations may only take compile-time constants (primitives or strings initialized with constant expressions).
+Side-note: we cannot use a real Date type here. Annotation parameters are restricted to constants of specific types (primitives, String (as long as they are initialized with constant values), Class literals, enum constants, annotations, and arrays of those types).
 
 #### Retrieving annotation values
 
@@ -144,15 +144,15 @@ Add this dependency to the `<dependencies/>` node of `annotations/pom.xml`:
     <dependency>
       <groupId>org.reflections</groupId>
       <artifactId>reflections</artifactId>
-      <version>0.9.12</version>
+      <version>0.10.2</version>
     </dependency>
 ```
 
-This is a library made by Google, called Reflections. Generally, 'reflection' refers to when a program looks at itself. This is a type of metaprogramming. Java provides some reflective powers in the Java Base Libraries, and this library gives us a bit more.
+This is a popular open-source library called Reflections. Generally, 'reflection' refers to when a program looks at itself. This is a type of metaprogramming. Java provides some reflective powers in the Java Base Libraries, and this library gives us a bit more.
 
 You could lift the version number into the `<dependencyManagement/>` section of the root `pom.xml`, but I'd not bother in this case since it's an obscure enough dependency that no other project will need it.
 
-Why version 0.9.12? Check search.maven.org to see if there's anything newer. https://search.maven.org/search?q=g:org.reflections%20AND%20a:reflections
+Why version 0.10.2? It is the current stable release at the time of writing. Check search.maven.org to see if there's anything newer: https://search.maven.org/search?q=g:org.reflections%20AND%20a:reflections
 
 If IntelliJ presents a dialog "Maven projects need to be imported", click "Import Changes", to tell IntelliJ to renew its understanding of your Maven project.
 
@@ -339,7 +339,7 @@ Make two packages:
   - which prints a different message
   - do not provide a numeric argument to this @Scheduled annotation
     - instead, research how to define a _default value_ in your annotation type
-- Scan the package `com.scottlogic.grad_training.product` for classes which are annotated with `@Component`
+- Scan the package `com.scottlogic.grad_training.annotations.product` for classes which are annotated with `@Component`
 - Scan each `@Component` for methods annotated with `@Scheduled`
 - Invoke each such `@Scheduled` method every n milliseconds
 
@@ -392,7 +392,7 @@ public interface Logger {
 }
 ```
 
-You'll notice the `@FunctionalInterface` annotation - this is a relatively new (Java 8) language feature, and it tends to be a good idea to put it on any interface that has exactly one method.
+You'll notice the `@FunctionalInterface` annotation. It was introduced in Java 8, and it is generally a good idea to put it on any interface that has exactly one method.
 
 It means that you don't need to _be_ a `Logger` to be compatible with this interface. _Any_ method whose return type and parameters match `void log(String message)` is accepted as a `Logger`.
 
@@ -547,7 +547,7 @@ Continue to use the package conventions from Exercise 2 (separation of product a
 - Declare a class which implements `Logger`
   - Annotate it with `@Component`
   - It should print messages to console **prefixed with the current date and time**.
-- Scan the package `com.scottlogic.grad_training.product` for classes which are annotated with `@Component`
+- Scan the package `com.scottlogic.grad_training.annotations.product` for classes which are annotated with `@Component`
   - Look for classes which have public no-args constructors
   - Construct instances of each such class
   - If the class implements the `Logger` interface:
