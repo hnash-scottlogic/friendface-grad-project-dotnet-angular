@@ -1,5 +1,9 @@
 # Friendface Full Stack
 
+### AI Use
+
+This is meant as a learning exercise so the plan is to not use AI for code generation or anything that would inhibit your learning. However AI can be a useful tool for learning when used correctly, we have a small AI approach available in the `AIAPPROACH.md` file as our current best guess at how to leverage it.
+
 ## Project Goal
 
 Create a Spring or .NET API which communicates between a frontend client and database storage.
