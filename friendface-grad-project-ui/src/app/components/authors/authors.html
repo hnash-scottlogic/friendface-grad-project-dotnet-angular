@@ -1,0 +1,7 @@
+<ul class="authors">
+  @for (author of authors; track author.id) {
+    <li class="author">
+      <a class="nav-link" [routerLink]="['/authors', author.id]">{{ author.name }}</a>
+    </li>
+  }
+</ul>

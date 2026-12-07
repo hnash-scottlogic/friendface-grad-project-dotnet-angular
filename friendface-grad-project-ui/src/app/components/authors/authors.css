@@ -1,0 +1,26 @@
+.authors {
+  list-style-type: none;
+  padding: 20px 0 0;
+  margin: 0;
+}
+
+.author {
+  background-color: #CF5825;
+  border: 3px solid #000;
+  border-radius: 5px;
+  width: 300px;
+  padding: 5px;
+  margin: auto auto 20px;
+  font-size: 24px;
+  color: black;
+  text-align: center;
+}
+
+.author .nav-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.author .nav-link:hover {
+  color: #F0AD13;
+}
