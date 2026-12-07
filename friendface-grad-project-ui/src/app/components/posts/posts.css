@@ -1,0 +1,9 @@
+.post {
+  background-color: #8A1004;
+  border: 3px dashed #F0AD13;
+  color: #fff3e5;
+  padding: 10px;
+  border-radius: 15px;
+  width: 360px;
+  margin: auto auto 20px;
+}

@@ -1,0 +1,7 @@
+<section class="posts">
+  @for (post of posts; track $index) {
+    <app-post [post]="post" />
+  } @empty {
+    <p>No posts yet.</p>
+  }
+</section>
