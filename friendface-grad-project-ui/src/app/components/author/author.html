@@ -1,6 +1,12 @@
 @if (author(); as author) {
   <h1>{{ author.name }}</h1>
   <p>Author ID: {{ author.id }}</p>
+
+  <section>
+    @for (post of posts(); track post.id) {
+      <app-post [post]="post" />
+    }
+  </section>
 } @else {
   <p>Author not found.</p>
 }

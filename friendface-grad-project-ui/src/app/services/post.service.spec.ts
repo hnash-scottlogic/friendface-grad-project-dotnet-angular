@@ -1,11 +1,13 @@
 import { TestBed } from '@angular/core/testing';
-import { INITIAL_POSTS, PostService } from './post.service';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { API_URL, PostService } from './post.service';
 import { PostModel } from '../types/post-model';
 
-// The tests use their own posts instead of the app's data, so changing the app's posts can't
-// break them. Author 1 has two posts so getPostsByAuthorId has more than one result to find.
+// The tests use their own posts instead of db.json, so changing the app's data can't break
+// them. Author 1 has two posts so getPostsByAuthorId has more than one result to find.
 const postOne: PostModel = {
-  id: 1,
+  id: '1',
   authorId: 1,
   author: 'Author One',
   date: '01/01/2026',
@@ -13,7 +15,7 @@ const postOne: PostModel = {
   content: 'First content',
 };
 const postTwo: PostModel = {
-  id: 2,
+  id: '2',
   authorId: 2,
   author: 'Author Two',
   date: '02/01/2026',
@@ -21,7 +23,7 @@ const postTwo: PostModel = {
   content: 'Second content',
 };
 const postThree: PostModel = {
-  id: 3,
+  id: '3',
   authorId: 1,
   author: 'Author One',
   date: '03/01/2026',
@@ -38,43 +40,61 @@ const newPost: Omit<PostModel, 'id'> = {
   content: 'New content',
 };
 
-// Creates a fresh service that starts with copies of the given posts, so nothing the service
-// does can change the test posts above that the tests compare against.
-function createService(initialPosts: PostModel[] = testPosts): PostService {
-  const copies = initialPosts.map((post) => ({ ...post }));
-  TestBed.configureTestingModule({
-    providers: [{ provide: INITIAL_POSTS, useValue: copies }],
-  });
-  return TestBed.inject(PostService);
-}
+// A server error reply, for the tests that check what happens when a request fails.
+const serverError = { status: 500, statusText: 'Server Error' };
 
 describe('PostService', () => {
   let service: PostService;
+  // Stands in for the server: it catches every request the service sends, so a test can check
+  // the request and choose the reply with flush(). No real HTTP calls are made.
+  let httpTesting: HttpTestingController;
+
+  // Creates a fresh service and answers the GET it sends on start-up with copies of the given
+  // posts, so nothing the service does can change the test posts the tests compare against.
+  function createService(initialPosts: PostModel[] = testPosts): void {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    service = TestBed.inject(PostService);
+    httpTesting = TestBed.inject(HttpTestingController);
+
+    httpTesting.expectOne(API_URL).flush(initialPosts.map((post) => ({ ...post })));
+  }
 
   beforeEach(() => {
-    service = createService();
+    createService();
+  });
+
+  // Fails the test if the service sent a request the test didn't expect and answer.
+  afterEach(() => {
+    httpTesting.verify();
   });
 
   it('should be created', () => {
     expect(service).toBeTruthy();
   });
 
-  // createService hands the service copies, so this test provides a list directly to check
-  // the service itself leaves the posts it starts with alone (in the app, that's POSTS).
-  it('does not change the posts it was given', () => {
-    const startingPosts = testPosts.map((post) => ({ ...post }));
-    TestBed.resetTestingModule();
-    TestBed.configureTestingModule({
-      providers: [{ provide: INITIAL_POSTS, useValue: startingPosts }],
+  describe('loadPosts', () => {
+    it('fetches the posts from the server with a GET request', () => {
+      service.loadPosts();
+
+      const request = httpTesting.expectOne(API_URL);
+      expect(request.request.method).toBe('GET');
+      request.flush([postOne]);
+
+      expect(service.getPosts()).toEqual([postOne]);
     });
-    service = TestBed.inject(PostService);
 
-    service.addPost(newPost);
-    service.updatePost(1, { title: 'Updated title' });
-    service.deletePost(2);
-    service.getPosts()[1].title = 'Changed without updatePost';
+    it('logs an error and keeps the posts it had when the request fails', () => {
+      const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
 
-    expect(startingPosts).toEqual(testPosts);
+      service.loadPosts();
+      httpTesting.expectOne(API_URL).flush('Server down', serverError);
+
+      expect(consoleSpy).toHaveBeenCalled();
+      expect(service.getPosts()).toEqual(testPosts);
+      consoleSpy.mockRestore();
+    });
   });
 
   describe('getPosts', () => {
@@ -84,7 +104,7 @@ describe('PostService', () => {
 
     it('returns an empty array when there are no posts', () => {
       TestBed.resetTestingModule();
-      service = createService([]);
+      createService([]);
 
       expect(service.getPosts()).toEqual([]);
     });
@@ -98,24 +118,24 @@ describe('PostService', () => {
     it('returns copies of the posts, so changing one does not change the service', () => {
       service.getPosts()[1].title = 'Changed without updatePost';
 
-      expect(service.getPostById(2)?.title).toBe('Second title');
+      expect(service.getPostById('2')?.title).toBe('Second title');
     });
   });
 
   describe('getPostById', () => {
     it('returns the post with the matching id', () => {
-      expect(service.getPostById(2)).toEqual(postTwo);
+      expect(service.getPostById('2')).toEqual(postTwo);
     });
 
     it('returns undefined when no post has that id', () => {
-      expect(service.getPostById(999)).toBeUndefined();
+      expect(service.getPostById('999')).toBeUndefined();
     });
 
     it('returns a copy, so changing the result does not change the service', () => {
-      const post = service.getPostById(2)!;
+      const post = service.getPostById('2')!;
       post.title = 'Changed without updatePost';
 
-      expect(service.getPostById(2)?.title).toBe('Second title');
+      expect(service.getPostById('2')?.title).toBe('Second title');
     });
   });
 
@@ -137,73 +157,146 @@ describe('PostService', () => {
     it('returns copies of the posts, so changing one does not change the service', () => {
       service.getPostsByAuthorId(1)[0].title = 'Changed without updatePost';
 
-      expect(service.getPostById(1)?.title).toBe('First title');
+      expect(service.getPostById('1')?.title).toBe('First title');
+    });
+  });
+
+  describe('getAuthors', () => {
+    it('returns each author once, in the order of their first post', () => {
+      // Author 1 wrote two of the test posts but appears only once.
+      expect(service.getAuthors()).toEqual([
+        { id: 1, name: 'Author One' },
+        { id: 2, name: 'Author Two' },
+      ]);
+    });
+
+    it('returns an empty array when there are no posts', () => {
+      TestBed.resetTestingModule();
+      createService([]);
+
+      expect(service.getAuthors()).toEqual([]);
+    });
+
+    it('includes an author once they add their first post', () => {
+      const authorThreePost = { ...newPost, authorId: 3, author: 'Author Three' };
+      service.addPost(authorThreePost).subscribe();
+      httpTesting.expectOne(API_URL).flush({ id: '4', ...authorThreePost });
+
+      expect(service.getAuthors()).toContainEqual({ id: 3, name: 'Author Three' });
+    });
+
+    it('drops an author when their last post is deleted', () => {
+      service.deletePost('2').subscribe();
+      httpTesting.expectOne(`${API_URL}/2`).flush({});
+
+      expect(service.getAuthors()).toEqual([{ id: 1, name: 'Author One' }]);
     });
   });
 
   describe('addPost', () => {
-    it('returns the new post with the next id', () => {
-      expect(service.addPost(newPost)).toEqual({ id: 4, ...newPost });
-    });
-
-    it('adds the post to the end of the list', () => {
+    it('sends nothing until something subscribes', () => {
       service.addPost(newPost);
 
-      expect(service.getPosts()).toEqual([...testPosts, { id: 4, ...newPost }]);
+      httpTesting.expectNone(API_URL);
     });
 
-    it('gives each new post a different id', () => {
-      const first = service.addPost(newPost);
-      const second = service.addPost(newPost);
+    it('sends a POST request with the post and no id, so the server chooses one', () => {
+      service.addPost(newPost).subscribe();
 
-      expect(first.id).toBe(4);
-      expect(second.id).toBe(5);
+      const request = httpTesting.expectOne(API_URL);
+      expect(request.request.method).toBe('POST');
+      expect(request.request.body).toEqual(newPost);
+      request.flush({ id: 'abc123', ...newPost });
     });
 
-    it('uses id 1 when there are no posts', () => {
-      TestBed.resetTestingModule();
-      service = createService([]);
+    it('gives the saved post, with the id the server chose, to the subscriber', () => {
+      const next = jest.fn();
+      service.addPost(newPost).subscribe(next);
+      httpTesting.expectOne(API_URL).flush({ id: 'abc123', ...newPost });
 
-      expect(service.addPost(newPost).id).toBe(1);
+      expect(next).toHaveBeenCalledWith({ id: 'abc123', ...newPost });
     });
 
-    it('returns a copy, so changing the result does not change the service', () => {
-      const added = service.addPost(newPost);
-      added.title = 'Changed without updatePost';
+    it('adds the saved post to the end of the list', () => {
+      service.addPost(newPost).subscribe();
+      httpTesting.expectOne(API_URL).flush({ id: 'abc123', ...newPost });
 
-      expect(service.getPostById(added.id)?.title).toBe('New title');
+      expect(service.getPosts()).toEqual([...testPosts, { id: 'abc123', ...newPost }]);
+    });
+
+    it('does not add the post and passes on the error when the request fails', () => {
+      const error = jest.fn();
+      service.addPost(newPost).subscribe({ error });
+      httpTesting.expectOne(API_URL).flush('Server down', serverError);
+
+      expect(error).toHaveBeenCalled();
+      expect(service.getPosts()).toEqual(testPosts);
+    });
+
+    it('gives the subscriber a copy, so changing it does not change the service', () => {
+      let added: PostModel | undefined;
+      service.addPost(newPost).subscribe((post) => (added = post));
+      httpTesting.expectOne(API_URL).flush({ id: 'abc123', ...newPost });
+
+      added!.title = 'Changed without updatePost';
+
+      expect(service.getPostById('abc123')?.title).toBe('New title');
     });
   });
 
   describe('deletePost', () => {
-    it('removes only the post with the matching id', () => {
-      service.deletePost(2);
+    it('sends a DELETE request for that post', () => {
+      service.deletePost('2').subscribe();
+
+      const request = httpTesting.expectOne(`${API_URL}/2`);
+      expect(request.request.method).toBe('DELETE');
+      request.flush({});
+    });
+
+    it('removes only the post with the matching id once the server confirms', () => {
+      service.deletePost('2').subscribe();
+      httpTesting.expectOne(`${API_URL}/2`).flush({});
 
       expect(service.getPosts()).toEqual([postOne, postThree]);
     });
 
-    it('does nothing when no post has that id', () => {
-      service.deletePost(999);
+    it('keeps the post and passes on the error when the request fails', () => {
+      const error = jest.fn();
+      service.deletePost('2').subscribe({ error });
+      httpTesting.expectOne(`${API_URL}/2`).flush('Not found', { status: 404, statusText: 'Not Found' });
 
+      expect(error).toHaveBeenCalled();
       expect(service.getPosts()).toEqual(testPosts);
     });
   });
 
   describe('updatePost', () => {
-    it('changes only the fields passed in and returns the updated post', () => {
-      const updated = service.updatePost(1, { title: 'Updated title' });
+    it('sends a PATCH request with only the changed fields', () => {
+      service.updatePost('1', { title: 'Updated title' }).subscribe();
 
-      expect(updated).toEqual({ ...postOne, title: 'Updated title' });
+      const request = httpTesting.expectOne(`${API_URL}/1`);
+      expect(request.request.method).toBe('PATCH');
+      expect(request.request.body).toEqual({ title: 'Updated title' });
+      request.flush({ ...postOne, title: 'Updated title' });
     });
 
-    it('can change the title and content together', () => {
-      const updated = service.updatePost(1, { title: 'Updated title', content: 'Updated content' });
+    it('gives the updated post to the subscriber', () => {
+      const next = jest.fn();
+      service.updatePost('1', { title: 'Updated title', content: 'Updated content' }).subscribe(next);
+      httpTesting
+        .expectOne(`${API_URL}/1`)
+        .flush({ ...postOne, title: 'Updated title', content: 'Updated content' });
 
-      expect(updated).toEqual({ ...postOne, title: 'Updated title', content: 'Updated content' });
+      expect(next).toHaveBeenCalledWith({
+        ...postOne,
+        title: 'Updated title',
+        content: 'Updated content',
+      });
     });
 
     it('saves the change and leaves the other posts alone', () => {
-      service.updatePost(1, { title: 'Updated title' });
+      service.updatePost('1', { title: 'Updated title' }).subscribe();
+      httpTesting.expectOne(`${API_URL}/1`).flush({ ...postOne, title: 'Updated title' });
 
       expect(service.getPosts()).toEqual([
         { ...postOne, title: 'Updated title' },
@@ -212,30 +305,40 @@ describe('PostService', () => {
       ]);
     });
 
-    it('returns undefined and changes nothing when no post has that id', () => {
-      expect(service.updatePost(999, { title: 'Updated title' })).toBeUndefined();
+    it('changes nothing and passes on the error when the request fails', () => {
+      const error = jest.fn();
+      service.updatePost('999', { title: 'Updated title' }).subscribe({ error });
+      httpTesting
+        .expectOne(`${API_URL}/999`)
+        .flush('Not found', { status: 404, statusText: 'Not Found' });
+
+      expect(error).toHaveBeenCalled();
       expect(service.getPosts()).toEqual(testPosts);
     });
 
-    it('returns a copy, so changing the result does not change the service', () => {
-      const updated = service.updatePost(1, { title: 'Updated title' })!;
-      updated.title = 'Changed without updatePost';
+    it('gives the subscriber a copy, so changing it does not change the service', () => {
+      let updated: PostModel | undefined;
+      service.updatePost('1', { title: 'Updated title' }).subscribe((post) => (updated = post));
+      httpTesting.expectOne(`${API_URL}/1`).flush({ ...postOne, title: 'Updated title' });
 
-      expect(service.getPostById(1)?.title).toBe('Updated title');
+      updated!.title = 'Changed without updatePost';
+
+      expect(service.getPostById('1')?.title).toBe('Updated title');
     });
 
     // These are checked when the test file is compiled, not when it runs. Each expect-error
     // comment below says "the next line must be a type error". If PostUpdate ever allowed
     // one of these fields, that line would compile and the test run would fail.
+    // Nothing subscribes, so no requests are sent.
     it('only accepts title and content as changes', () => {
       // @ts-expect-error id cannot be changed
-      service.updatePost(1, { id: 99 });
+      service.updatePost('1', { id: '99' });
       // @ts-expect-error authorId cannot be changed
-      service.updatePost(1, { authorId: 99 });
+      service.updatePost('1', { authorId: 99 });
       // @ts-expect-error author cannot be changed
-      service.updatePost(1, { author: 'Someone else' });
+      service.updatePost('1', { author: 'Someone else' });
       // @ts-expect-error date cannot be changed
-      service.updatePost(1, { date: '31/12/2026' });
+      service.updatePost('1', { date: '31/12/2026' });
     });
   });
 });

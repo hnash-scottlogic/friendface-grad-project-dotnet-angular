@@ -1,5 +1,23 @@
 <article class="post">
-  <h2>{{ post().title }}</h2>
-  <p class="meta">{{ post().author }} · {{ post().date }}</p>
-  <p>{{ post().content }}</p>
+  <div class="post-heading">
+    <p class="author">{{ post().author }}</p>
+    <p class="date">{{ post().date }}</p>
+  </div>
+
+  <div class="post-text">
+    <h2 class="title">{{ post().title }}</h2>
+    <p class="content">{{ post().content }}</p>
+  </div>
+
+  <div class="post-actions">
+    <!-- type="button" so it never submits a form it might end up inside -->
+    <button
+      type="button"
+      class="delete-button"
+      [attr.aria-label]="'Delete post: ' + post().title"
+      (click)="deletePost()"
+    >
+      Delete
+    </button>
+  </div>
 </article>

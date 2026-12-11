@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { Author } from './author';
 
 describe('Author', () => {
@@ -9,7 +11,8 @@ describe('Author', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Author],
-      providers: [provideRouter([])],
+      // PostService loads posts over HTTP; the testing backend catches those requests.
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Author);

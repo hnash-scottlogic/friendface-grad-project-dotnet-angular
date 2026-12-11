@@ -1,0 +1,64 @@
+.add-post-form {
+  max-width: 300px;
+  margin: 10px auto;
+  padding: 20px;
+  background-color: #CF5825;
+  border-radius: 10px;
+  border: 3px solid black;
+}
+
+.add-post-form h2 {
+  margin: 0 0 15px;
+}
+
+.add-post-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.add-post-form input,
+.add-post-form select,
+.add-post-form textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  border: 1px solid;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.add-post-form input,
+.add-post-form select {
+  height: 24px;
+  margin-top: -6px;
+}
+
+.add-post-form textarea {
+  resize: vertical;
+  height: 56px;
+  margin-top: -6px;
+}
+
+.add-post-form button {
+  width: 100%;
+  padding: 5px;
+  background-color: #F0AD13;
+  font-weight: bold;
+  font-size: 13px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.add-post-form button:hover {
+  background-color: #F7CC5E;
+}
+
+/* Sits under its field, pulled up like the inputs above. Black for readability on the orange. */
+.add-post-form .error {
+  margin: -6px 0 10px;
+  color: black;
+  font-size: 12px;
+  font-weight: bold;
+}

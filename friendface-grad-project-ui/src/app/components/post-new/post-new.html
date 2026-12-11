@@ -1,0 +1,43 @@
+<form class="add-post-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  
+  <label for="post-author">Author</label>
+  <select id="post-author" formControlName="author">
+    <option [ngValue]="null" disabled>Select an author</option>
+    @for (author of authors(); track author.id) {
+      <!-- ngValue (not value) so the form gets the whole author object, not a string -->
+      <option [ngValue]="author">{{ author.name }}</option>
+    }
+  </select>
+  @if (form.controls.author.touched && form.controls.author.invalid) {
+    <p class="error">Please select an author.</p>
+  }
+
+  <label for="post-title">Title</label>
+  <input id="post-title" type="text" formControlName="title" />
+  @if (form.controls.title.touched && form.controls.title.invalid) {
+    <p class="error">
+      @if (form.controls.title.hasError('maxlength')) {
+        Title must be 100 characters or fewer.
+      } @else {
+        Title is required.
+      }
+    </p>
+  }
+
+  <label for="post-content">Content</label>
+  <textarea id="post-content" rows="4" formControlName="content"></textarea>
+  @if (form.controls.content.touched && form.controls.content.invalid) {
+    <p class="error">
+      @if (form.controls.content.hasError('maxlength')) {
+        Content must be 500 characters or fewer.
+      } @else {
+        Content is required.
+      }
+    </p>
+  }
+
+  <button type="submit" [disabled]="saving()">{{ saving() ? 'Adding...' : 'Add post' }}</button>
+  @if (saveError()) {
+    <p class="error">Sorry, the post could not be saved. Please try again.</p>
+  }
+</form>
