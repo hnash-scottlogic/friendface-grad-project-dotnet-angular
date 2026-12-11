@@ -36,7 +36,13 @@
     </p>
   }
 
-  <button type="submit" [disabled]="saving()">{{ saving() ? 'Adding...' : 'Add post' }}</button>
+  <button type="submit" [disabled]="saving()">
+    @if (saving()) {
+      <span class="spinner"></span>Adding...
+    } @else {
+      Add post
+    }
+  </button>
   @if (saveError()) {
     <p class="error">Sorry, the post could not be saved. Please try again.</p>
   }

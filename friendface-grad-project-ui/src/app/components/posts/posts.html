@@ -1,9 +1,14 @@
 <app-post-new />
 
 <section class="posts">
-  @for (post of posts; track post.id) {
-    <app-post [post]="post" />
-  } @empty {
-    <p>No posts yet.</p>
+  <!-- role="status" makes screen readers announce the message when it appears. -->
+  @if (isLoading()) {
+    <p class="loading-message" role="status"><span class="spinner"></span>Loading posts...</p>
+  } @else {
+    @for (post of posts; track post.id) {
+      <app-post [post]="post" />
+    } @empty {
+      <p>No posts yet.</p>
+    }
   }
 </section>

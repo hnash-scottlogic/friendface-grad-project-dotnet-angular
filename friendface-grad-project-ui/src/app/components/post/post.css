@@ -30,6 +30,16 @@
   background-color: #EB4747;
 }
 
+.delete-button:disabled {
+  cursor: progress;
+}
+
+/* Faded while being deleted, so it's clear the post is on its way out. */
+.post.deleting {
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
 /* Author on the left, date on the right, both kept inside the card. */
 .post-heading {
   display: flex;

@@ -23,4 +23,13 @@ describe('Author', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  // Before step 12 this page said "Author not found." until the posts arrived.
+  it('shows a loading message, not "Author not found", while the posts are loading', () => {
+    const page: HTMLElement = fixture.nativeElement;
+    fixture.detectChanges();
+
+    expect(page.textContent).toContain('Loading author...');
+    expect(page.textContent).not.toContain('Author not found.');
+  });
 });

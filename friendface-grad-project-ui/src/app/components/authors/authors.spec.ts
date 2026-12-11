@@ -28,7 +28,9 @@ describe('Authors', () => {
   });
 
   // The page is created before the posts arrive, as when /authors is opened directly.
-  it('shows the authors once the posts arrive from the server', async () => {
+  it('shows a loading message, then the authors once the posts arrive', () => {
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Loading authors...');
     expect(fixture.nativeElement.querySelectorAll('.author').length).toBe(0);
 
     httpTesting.expectOne(API_URL).flush([

@@ -1,4 +1,7 @@
-@if (author(); as author) {
+<!-- Checked first, so "Author not found" isn't shown just because the posts haven't arrived yet. -->
+@if (isLoading()) {
+  <p class="loading-message" role="status"><span class="spinner"></span>Loading author...</p>
+} @else if (author(); as author) {
   <h1>{{ author.name }}</h1>
   <p>Author ID: {{ author.id }}</p>
 

@@ -74,6 +74,28 @@ describe('PostService', () => {
     expect(service).toBeTruthy();
   });
 
+  describe('isLoading', () => {
+    // Fetches again so the test can look at isLoading before the reply arrives.
+    it('is true while the posts are being fetched and false once they arrive', () => {
+      service.loadPosts();
+      expect(service.isLoading()).toBe(true);
+
+      httpTesting.expectOne(API_URL).flush(testPosts);
+
+      expect(service.isLoading()).toBe(false);
+    });
+
+    it('goes back to false when the request fails', () => {
+      jest.spyOn(console, 'error').mockImplementation(() => {});
+
+      service.loadPosts();
+      httpTesting.expectOne(API_URL).flush('Server down', serverError);
+
+      expect(service.isLoading()).toBe(false);
+      jest.restoreAllMocks();
+    });
+  });
+
   describe('loadPosts', () => {
     it('fetches the posts from the server with a GET request', () => {
       service.loadPosts();

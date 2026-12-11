@@ -3,3 +3,37 @@ body {background: #f4ddd0;
   font-family: sans-serif;
   margin: 0;
 }
+
+/* Shared loading indicator. It lives here, not in one component, so every component can use it.
+   A small ring with one coloured side, spun round. It takes the text colour around it. */
+.spinner {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 6px;
+  vertical-align: -0.1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* "Loading posts..." and similar messages shown in place of a page's content. */
+.loading-message {
+  text-align: center;
+  font-size: 18px;
+  margin: 30px 0;
+}
+
+/* Some people turn off animations in their device settings; keep the ring but stop it spinning. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

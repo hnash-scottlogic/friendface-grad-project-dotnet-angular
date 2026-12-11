@@ -1,7 +1,11 @@
-<ul class="authors">
-  @for (author of authors(); track author.id) {
-    <li class="author">
-      <a class="nav-link" [routerLink]="['/authors', author.id]">{{ author.name }}</a>
-    </li>
-  }
-</ul>
+@if (isLoading()) {
+  <p class="loading-message" role="status"><span class="spinner"></span>Loading authors...</p>
+} @else {
+  <ul class="authors">
+    @for (author of authors(); track author.id) {
+      <li class="author">
+        <a class="nav-link" [routerLink]="['/authors', author.id]">{{ author.name }}</a>
+      </li>
+    }
+  </ul>
+}

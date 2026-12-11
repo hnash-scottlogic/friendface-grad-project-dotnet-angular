@@ -1,6 +1,6 @@
 import { inject, Service, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { map, Observable, tap } from 'rxjs';
+import { finalize, map, Observable, tap } from 'rxjs';
 import { PostModel } from '../types/post-model';
 import { AuthorModel } from '../types/author-model';
 
@@ -24,17 +24,28 @@ export class PostService {
   // Starts empty and is filled when the GET request comes back.
   private posts = signal<PostModel[]>([]);
 
+  // True while the posts are being fetched, so pages can show a loading indicator instead of
+  // "no posts". asReadonly() lets components read it but only the service can change it.
+  private loading = signal(false);
+  isLoading = this.loading.asReadonly();
+
   constructor() {
     this.loadPosts();
   }
 
   // Fetches every post from the server and replaces the local copy with them.
   loadPosts(): void {
-    this.http.get<PostModel[]>(API_URL).subscribe({
-      next: (posts) => this.posts.set(posts),
-      error: (error) =>
-        console.error('Could not load posts. Is json-server running (npm run api)?', error),
-    });
+    this.loading.set(true);
+
+    this.http
+      .get<PostModel[]>(API_URL)
+      // finalize runs when the request ends, whether it worked or failed.
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (posts) => this.posts.set(posts),
+        error: (error) =>
+          console.error('Could not load posts. Is json-server running (npm run api)?', error),
+      });
   }
 
   getPosts(): PostModel[] {

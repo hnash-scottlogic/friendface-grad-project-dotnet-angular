@@ -13,6 +13,9 @@ import { PostNew } from '../post-new/post-new';
 export class Posts {
   private postService = inject(PostService);
 
+  // True while the posts are still coming from the server.
+  isLoading = this.postService.isLoading;
+
   get posts(): PostModel[] {
     return this.postService.getPosts();
   }

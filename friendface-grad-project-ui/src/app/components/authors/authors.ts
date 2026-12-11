@@ -12,6 +12,9 @@ import { PostService } from '../../services/post.service';
 export class Authors {
   private postService = inject(PostService);
 
+  // True while the posts (which the authors come from) are still coming from the server.
+  isLoading = this.postService.isLoading;
+
   // computed() re-runs when the posts signal changes, so the list fills in once the posts
   // arrive from the server and updates when posts are added or deleted. Between changes it
   // reuses the last result rather than working it out on every check.

@@ -1,4 +1,5 @@
-<article class="post">
+<!-- aria-busy tells screen readers the card is changing while it is being deleted. -->
+<article class="post" [class.deleting]="deleting()" [attr.aria-busy]="deleting()">
   <div class="post-heading">
     <p class="author">{{ post().author }}</p>
     <p class="date">{{ post().date }}</p>
@@ -15,9 +16,14 @@
       type="button"
       class="delete-button"
       [attr.aria-label]="'Delete post: ' + post().title"
+      [disabled]="deleting()"
       (click)="deletePost()"
     >
-      Delete
+      @if (deleting()) {
+        <span class="spinner"></span>Deleting...
+      } @else {
+        Delete
+      }
     </button>
   </div>
 </article>

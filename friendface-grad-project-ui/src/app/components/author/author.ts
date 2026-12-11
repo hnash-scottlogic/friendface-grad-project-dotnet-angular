@@ -16,6 +16,9 @@ export class Author {
   private route = inject(ActivatedRoute);
   private postService = inject(PostService);
 
+  // True while the posts are still coming from the server.
+  isLoading = this.postService.isLoading;
+
   // Route params are always strings, so convert '2' to the number 2.
   authorId = toSignal(this.route.params.pipe(map((params) => Number(params['authorId']))));
 

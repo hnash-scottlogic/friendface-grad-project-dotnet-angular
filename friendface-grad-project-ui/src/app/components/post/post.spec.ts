@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { of, throwError } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { Post } from './post';
 import { PostService } from '../../services/post.service';
 
@@ -72,6 +72,34 @@ describe('Post', () => {
       deleteButton.click();
 
       expect(postServiceMock.deletePost).not.toHaveBeenCalled();
+    });
+
+    it('shows that the post is being deleted until the server replies', () => {
+      jest.spyOn(window, 'confirm').mockReturnValue(true);
+      // A Subject lets the test decide when the "server" replies.
+      postServiceMock.deletePost.mockReturnValue(new Subject<void>());
+
+      deleteButton.click();
+      fixture.detectChanges();
+
+      expect(component.deleting()).toBe(true);
+      expect(deleteButton.disabled).toBe(true);
+      expect(deleteButton.textContent?.trim()).toBe('Deleting...');
+      expect(fixture.nativeElement.querySelector('.post').classList).toContain('deleting');
+    });
+
+    it('lets the user try again when the delete fails', () => {
+      jest.spyOn(window, 'confirm').mockReturnValue(true);
+      jest.spyOn(window, 'alert').mockImplementation(() => {});
+      jest.spyOn(console, 'error').mockImplementation(() => {});
+      postServiceMock.deletePost.mockReturnValue(throwError(() => new Error('Server down')));
+
+      deleteButton.click();
+      fixture.detectChanges();
+
+      expect(component.deleting()).toBe(false);
+      expect(deleteButton.disabled).toBe(false);
+      expect(deleteButton.textContent?.trim()).toBe('Delete');
     });
 
     it('tells the user when the post could not be deleted', () => {

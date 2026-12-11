@@ -55,6 +55,12 @@
   background-color: #F7CC5E;
 }
 
+/* While the post is being sent: no hover colour, and a "busy" mouse pointer. */
+.add-post-form button:disabled {
+  background-color: #F0AD13;
+  cursor: progress;
+}
+
 /* Sits under its field, pulled up like the inputs above. Black for readability on the orange. */
 .add-post-form .error {
   margin: -6px 0 10px;
