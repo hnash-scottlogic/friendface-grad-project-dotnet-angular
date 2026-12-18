@@ -1,8 +1,10 @@
 using GradTraining.FriendFaceAPI.Services;
+using Microsoft.EntityFrameworkCore;
+using Pomelo.EntityFrameworkCore.MySql.Infrastructure;
+using GradTraining.FriendFaceAPI.Data;
 
 var builder = WebApplication.CreateBuilder(args);
-
-// register controller services so ASP.NET can discover controller classes
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddControllers();
 builder.Services.AddTransient(serviceProvider =>
 {
@@ -10,12 +12,24 @@ builder.Services.AddTransient(serviceProvider =>
     var formatNamesInUpperCase = true;
 
     return new EmployeeOfTheMonthService(formatNamesInUpperCase, logger);
+});
 
+builder.Services.AddDbContext<FriendFaceContext>(options =>
+    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+
+builder.Services.AddSwaggerGen(options =>
+{
+    options.EnableAnnotations();
 });
 
 var app = builder.Build();
 
-// enable routing to controller actions based on attributes like [Route] and [HttpGet]
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
 app.MapControllers();
 app.MapGet("/", () => "Hello World!");
 

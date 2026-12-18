@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GradTraining.Attributes.Tes
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GradTraining.FriendFaceAPI", "GradTraining.FriendFaceAPI\GradTraining.FriendFaceAPI.csproj", "{33580F94-E492-4862-961D-A2CD442B220C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GradTraining.FriendFaceAPI.Tests", "GradTraining.FriendFaceAPI.Tests\GradTraining.FriendFaceAPI.Tests.csproj", "{8A7C99BB-8E92-4CDF-BC22-552122E78DEA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -55,6 +57,18 @@ Global
 		{33580F94-E492-4862-961D-A2CD442B220C}.Release|x64.Build.0 = Release|Any CPU
 		{33580F94-E492-4862-961D-A2CD442B220C}.Release|x86.ActiveCfg = Release|Any CPU
 		{33580F94-E492-4862-961D-A2CD442B220C}.Release|x86.Build.0 = Release|Any CPU
+		{8A7C99BB-8E92-4CDF-BC22-552122E78DEA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8A7C99BB-8E92-4CDF-BC22-552122E78DEA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8A7C99BB-8E92-4CDF-BC22-552122E78DEA}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{8A7C99BB-8E92-4CDF-BC22-552122E78DEA}.Debug|x64.Build.0 = Debug|Any CPU
+		{8A7C99BB-8E92-4CDF-BC22-552122E78DEA}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{8A7C99BB-8E92-4CDF-BC22-552122E78DEA}.Debug|x86.Build.0 = Debug|Any CPU
+		{8A7C99BB-8E92-4CDF-BC22-552122E78DEA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8A7C99BB-8E92-4CDF-BC22-552122E78DEA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8A7C99BB-8E92-4CDF-BC22-552122E78DEA}.Release|x64.ActiveCfg = Release|Any CPU
+		{8A7C99BB-8E92-4CDF-BC22-552122E78DEA}.Release|x64.Build.0 = Release|Any CPU
+		{8A7C99BB-8E92-4CDF-BC22-552122E78DEA}.Release|x86.ActiveCfg = Release|Any CPU
+		{8A7C99BB-8E92-4CDF-BC22-552122E78DEA}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
