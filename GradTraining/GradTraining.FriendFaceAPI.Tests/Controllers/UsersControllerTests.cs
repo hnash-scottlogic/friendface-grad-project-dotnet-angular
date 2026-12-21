@@ -1,6 +1,8 @@
 using GradTraining.FriendFaceAPI.Controllers;
 using GradTraining.FriendFaceAPI.Data;
 using GradTraining.FriendFaceAPI.Models;
+using GradTraining.FriendFaceAPI.Repositories;
+using GradTraining.FriendFaceAPI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,7 +18,7 @@ public class UsersControllerTests
             .UseInMemoryDatabase(Guid.NewGuid().ToString())
             .Options;
         using var context = new FriendFaceContext(options);
-        var controller = new UsersController(context);
+        var controller = new UsersController(new UserService(new UserRepository(context)));
 
         // Act
         var result = controller.GetUsers();
@@ -46,7 +48,7 @@ public class UsersControllerTests
             new User { Username = "charlie" });
         context.SaveChanges();
 
-        var controller = new UsersController(context);
+        var controller = new UsersController(new UserService(new UserRepository(context)));
 
         // Act
         var result = controller.GetUsers();
@@ -71,7 +73,7 @@ public class UsersControllerTests
             .UseInMemoryDatabase(Guid.NewGuid().ToString())
             .Options;
         using var context = new FriendFaceContext(options);
-        var controller = new UsersController(context);
+        var controller = new UsersController(new UserService(new UserRepository(context)));
 
         // Act
         var result = controller.AddUser("alice");
@@ -103,7 +105,7 @@ public class UsersControllerTests
             .UseInMemoryDatabase(Guid.NewGuid().ToString())
             .Options;
         using var context = new FriendFaceContext(options);
-        var controller = new UsersController(context);
+        var controller = new UsersController(new UserService(new UserRepository(context)));
 
         // Act
         var result = controller.AddUser(username);
