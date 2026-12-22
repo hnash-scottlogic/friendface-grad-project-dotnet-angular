@@ -18,11 +18,4 @@ public class PostRepository(FriendFaceContext friendFaceContext) : IPostReposito
         _friendFaceContext.SaveChanges();
         return post;
     }
-
-    public void DeletePostsByAuthor(int authorId)
-    {
-        var posts = _friendFaceContext.Posts.Where(post => post.AuthorId == authorId);
-        _friendFaceContext.Posts.RemoveRange(posts);
-        _friendFaceContext.SaveChanges();
-    }
 }
