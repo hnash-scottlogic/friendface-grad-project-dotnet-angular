@@ -23,7 +23,7 @@ public class UserController(IUserService userService) : ControllerBase
         return Ok(user);
     }
 
-    // Also deletes all of the user's posts (see UserService.DeleteUser).
+    // Also deletes all of the user's posts: the database cascades the delete.
     [HttpDelete("{id}")]
     public ActionResult DeleteUser(int id)
     {
