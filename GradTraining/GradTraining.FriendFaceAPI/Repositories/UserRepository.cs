@@ -18,4 +18,23 @@ public class UserRepository(FriendFaceContext friendFaceContext) : IUserReposito
         _friendFaceContext.SaveChanges();
         return user;
     }
+
+    // Returns false if there is no user with this id, so callers can respond with 404.
+    public bool DeleteUser(int id)
+    {
+        var user = _friendFaceContext.Users.Find(id);
+        if (user == null)
+        {
+            return false;
+        }
+
+        _friendFaceContext.Users.Remove(user);
+        _friendFaceContext.SaveChanges();
+        return true;
+    }
+
+    public bool UserExists(int id)
+    {
+        return _friendFaceContext.Users.Any(user => user.Id == id);
+    }
 }

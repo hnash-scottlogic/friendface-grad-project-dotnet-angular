@@ -1,3 +1,4 @@
+using GradTraining.FriendFaceAPI.Data;
 using GradTraining.FriendFaceAPI.Models;
 using GradTraining.FriendFaceAPI.Repositories;
 using GradTraining.FriendFaceAPI.Services;
@@ -5,16 +6,75 @@ using Moq;
 
 namespace GradTraining.FriendFaceAPI.Tests.Services;
 
-// These tests only cover business logic in UserService. The repository is mocked,
+// These tests only cover business logic in UserService. The repositories are mocked,
 // so no database code runs here.
 public class UserServiceTests
 {
     private readonly Mock<IUserRepository> _userRepositoryMock = new();
+    private readonly Mock<IPostRepository> _postRepositoryMock = new();
+    private readonly Mock<ITransactionRunner> _transactionRunnerMock = new();
     private readonly UserService _service;
+
+    // Every call the mocks receive, in order, so tests can check the sequence.
+    private readonly List<string> _calls = [];
 
     public UserServiceTests()
     {
-        _service = new UserService(_userRepositoryMock.Object);
+        // Run the work straight away, as the real runner does, and record where
+        // the transaction starts and ends.
+        _transactionRunnerMock
+            .Setup(runner => runner.RunInTransaction(It.IsAny<Func<bool>>()))
+            .Returns((Func<bool> work) =>
+            {
+                _calls.Add("begin transaction");
+                var result = work();
+                _calls.Add("end transaction");
+                return result;
+            });
+
+        _service = new UserService(
+            _userRepositoryMock.Object,
+            _postRepositoryMock.Object,
+            _transactionRunnerMock.Object);
+    }
+
+    [Fact]
+    public void DeleteUser_UserExists_DeletesTheirPostsBeforeTheUserAndReturnsTrue()
+    {
+        // Arrange
+        // Record the order the repositories are called in, because the posts must be
+        // deleted first or the database's foreign key blocks deleting the user.
+        _postRepositoryMock
+            .Setup(repository => repository.DeletePostsByAuthor(1))
+            .Callback(() => _calls.Add("delete posts"));
+        _userRepositoryMock
+            .Setup(repository => repository.DeleteUser(1))
+            .Callback(() => _calls.Add("delete user"))
+            .Returns(true);
+
+        // Act
+        var result = _service.DeleteUser(1);
+
+        // Assert
+        Assert.True(result);
+        // Both deletes must happen inside the one transaction, so they succeed
+        // or fail together.
+        Assert.Equal(
+            ["begin transaction", "delete posts", "delete user", "end transaction"],
+            _calls);
+    }
+
+    [Fact]
+    public void DeleteUser_UserDoesNotExist_ReturnsFalse()
+    {
+        // Arrange
+        _userRepositoryMock.Setup(repository => repository.DeleteUser(99)).Returns(false);
+
+        // Act
+        var result = _service.DeleteUser(99);
+
+        // Assert
+        Assert.False(result);
     }
 
     [Fact]
