@@ -1,121 +1,83 @@
 using GradTraining.FriendFaceAPI.Controllers;
-using GradTraining.FriendFaceAPI.Data;
 using GradTraining.FriendFaceAPI.Models;
-using GradTraining.FriendFaceAPI.Repositories;
 using GradTraining.FriendFaceAPI.Services;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+using Moq;
 
 namespace GradTraining.FriendFaceAPI.Tests.Controllers;
 
+// These tests only cover API concerns: which service method the controller calls,
+// and what HTTP result it returns. The service is mocked, so no business logic or
+// database code runs here; that is covered by UserServiceTests.
 public class UsersControllerTests
 {
+    private readonly Mock<IUserService> _userServiceMock = new();
+    private readonly UsersController _controller;
+
+    // xUnit creates a new instance of this class for every test,
+    // so each test gets a fresh mock and controller.
+    public UsersControllerTests()
+    {
+        _controller = new UsersController(_userServiceMock.Object);
+    }
+
     [Fact]
-    public void GetUsers_NoUsersInDatabase_ReturnsOkWithEmptyList()
+    public void GetUsers_ServiceReturnsNoUsers_ReturnsOkWithEmptyList()
     {
         // Arrange
-        var options = new DbContextOptionsBuilder<FriendFaceContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
-            .Options;
-        using var context = new FriendFaceContext(options);
-        var controller = new UsersController(new UserService(new UserRepository(context)));
+        _userServiceMock.Setup(service => service.GetUsers()).Returns([]);
 
         // Act
-        var result = controller.GetUsers();
+        var result = _controller.GetUsers();
 
         // Assert
-        // An empty database should give 200 OK with an empty list, not null or an error.
+        // No users should give 200 OK with an empty list, not null or an error.
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
-        // exactMatch: false because the value is a List<User>, which counts as an IEnumerable<User>.
         var returnedUsers = Assert.IsType<IEnumerable<User>>(okResult.Value, exactMatch: false);
         Assert.Empty(returnedUsers);
     }
 
     [Fact]
-    public void GetUsers_UsersInDatabase_ReturnsOkWithAllUsers()
+    public void GetUsers_ServiceReturnsUsers_ReturnsOkWithThoseUsers()
     {
         // Arrange
-        var options = new DbContextOptionsBuilder<FriendFaceContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
-            .Options;
-        using var context = new FriendFaceContext(options);
-
-        // Seed the database directly, rather than through the controller,
-        // so this test only depends on GetUsers working.
-        context.Users.AddRange(
+        List<User> users =
+        [
             new User { Username = "alice" },
             new User { Username = "bob" },
-            new User { Username = "charlie" });
-        context.SaveChanges();
-
-        var controller = new UsersController(new UserService(new UserRepository(context)));
+            new User { Username = "charlie" },
+        ];
+        _userServiceMock.Setup(service => service.GetUsers()).Returns(users);
 
         // Act
-        var result = controller.GetUsers();
+        var result = _controller.GetUsers();
 
         // Assert
+        // The controller should pass the service's users straight into the response body.
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
-        var returnedUsers = Assert.IsType<IEnumerable<User>>(okResult.Value, exactMatch: false);
-
-        // Compare the usernames, not just the count, so the test also catches
-        // the wrong users being returned. Order isn't guaranteed, so sort first.
-        var returnedUsernames = returnedUsers.Select(user => user.Username).Order();
-        Assert.Equal(["alice", "bob", "charlie"], returnedUsernames);
+        Assert.Same(users, okResult.Value);
+        _userServiceMock.Verify(service => service.GetUsers(), Times.Once);
     }
 
     [Fact]
-    public void AddUser_ValidUsername_ReturnsOkWithUserAndSavesToDatabase()
+    public void AddUser_ValidUsername_CallsServiceAndReturnsOkWithCreatedUser()
     {
         // Arrange
-        // A unique database name gives each test its own empty in-memory database,
-        // so tests can't affect each other.
-        var options = new DbContextOptionsBuilder<FriendFaceContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
-            .Options;
-        using var context = new FriendFaceContext(options);
-        var controller = new UsersController(new UserService(new UserRepository(context)));
+        var createdUser = new User { Username = "alice" };
+        _userServiceMock.Setup(service => service.AddUser("alice")).Returns(createdUser);
 
         // Act
-        var result = controller.AddUser("alice");
+        var result = _controller.AddUser("alice");
 
         // Assert
         // The endpoint should respond with 200 OK...
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
 
-        // ...with the created user in the response body...
-        var returnedUser = Assert.IsType<User>(okResult.Value);
-        Assert.Equal("alice", returnedUser.Username);
+        // ...with the user the service created in the response body...
+        Assert.Same(createdUser, okResult.Value);
 
-        // ...and the user should actually have been saved.
-        var savedUser = Assert.Single(context.Users);
-        Assert.Equal("alice", savedUser.Username);
-    }
-
-    // [Required] only rejects strings that are entirely whitespace, so usernames with
-    // surrounding spaces get through. This test records that they are currently
-    // saved exactly as sent, without trimming.
-    [Theory]
-    [InlineData("  alice")]
-    [InlineData("alice  ")]
-    [InlineData("  alice  ")]
-    public void AddUser_UsernameWithLeadingOrTrailingSpaces_SavesUsernameUnchanged(string username)
-    {
-        // Arrange
-        var options = new DbContextOptionsBuilder<FriendFaceContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
-            .Options;
-        using var context = new FriendFaceContext(options);
-        var controller = new UsersController(new UserService(new UserRepository(context)));
-
-        // Act
-        var result = controller.AddUser(username);
-
-        // Assert
-        var okResult = Assert.IsType<OkObjectResult>(result.Result);
-        var returnedUser = Assert.IsType<User>(okResult.Value);
-        Assert.Equal(username, returnedUser.Username);
-
-        var savedUser = Assert.Single(context.Users);
-        Assert.Equal(username, savedUser.Username);
+        // ...and should have asked the service to add exactly that username, once.
+        _userServiceMock.Verify(service => service.AddUser("alice"), Times.Once);
+        _userServiceMock.VerifyNoOtherCalls();
     }
 }

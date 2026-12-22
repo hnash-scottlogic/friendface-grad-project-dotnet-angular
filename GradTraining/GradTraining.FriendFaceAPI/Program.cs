@@ -9,13 +9,6 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddControllers();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
-builder.Services.AddTransient(serviceProvider =>
-{
-    var logger = serviceProvider.GetRequiredService<ILogger<EmployeeOfTheMonthService>>();
-    var formatNamesInUpperCase = true;
-
-    return new EmployeeOfTheMonthService(formatNamesInUpperCase, logger);
-});
 
 builder.Services.AddDbContext<FriendFaceContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
