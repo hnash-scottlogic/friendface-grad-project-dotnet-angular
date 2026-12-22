@@ -5,8 +5,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace GradTraining.FriendFaceAPI.Controllers;
 
 [ApiController]
-[Route("[controller]")]
-public class UsersController(IUserService userService) : ControllerBase
+[Route("users")]
+public class UserController(IUserService userService) : ControllerBase
 {
     private readonly IUserService _userService = userService;
 
@@ -21,5 +21,18 @@ public class UsersController(IUserService userService) : ControllerBase
     {
         var user = _userService.AddUser(username);
         return Ok(user);
+    }
+
+    // Also deletes all of the user's posts (see UserService.DeleteUser).
+    [HttpDelete("{id}")]
+    public ActionResult DeleteUser(int id)
+    {
+        var deleted = _userService.DeleteUser(id);
+        if (!deleted)
+        {
+            return NotFound();
+        }
+
+        return NoContent();
     }
 }

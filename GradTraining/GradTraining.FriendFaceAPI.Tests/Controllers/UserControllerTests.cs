@@ -9,16 +9,16 @@ namespace GradTraining.FriendFaceAPI.Tests.Controllers;
 // These tests only cover API concerns: which service method the controller calls,
 // and what HTTP result it returns. The service is mocked, so no business logic or
 // database code runs here; that is covered by UserServiceTests.
-public class UsersControllerTests
+public class UserControllerTests
 {
     private readonly Mock<IUserService> _userServiceMock = new();
-    private readonly UsersController _controller;
+    private readonly UserController _controller;
 
     // xUnit creates a new instance of this class for every test,
     // so each test gets a fresh mock and controller.
-    public UsersControllerTests()
+    public UserControllerTests()
     {
-        _controller = new UsersController(_userServiceMock.Object);
+        _controller = new UserController(_userServiceMock.Object);
     }
 
     [Fact]
@@ -79,5 +79,33 @@ public class UsersControllerTests
         // ...and should have asked the service to add exactly that username, once.
         _userServiceMock.Verify(service => service.AddUser("alice"), Times.Once);
         _userServiceMock.VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public void DeleteUser_UserExists_ReturnsNoContent()
+    {
+        // Arrange
+        _userServiceMock.Setup(service => service.DeleteUser(1)).Returns(true);
+
+        // Act
+        var result = _controller.DeleteUser(1);
+
+        // Assert
+        // 204 No Content: the delete worked and there is nothing to send back.
+        Assert.IsType<NoContentResult>(result);
+        _userServiceMock.Verify(service => service.DeleteUser(1), Times.Once);
+    }
+
+    [Fact]
+    public void DeleteUser_UserDoesNotExist_ReturnsNotFound()
+    {
+        // Arrange
+        _userServiceMock.Setup(service => service.DeleteUser(99)).Returns(false);
+
+        // Act
+        var result = _controller.DeleteUser(99);
+
+        // Assert
+        Assert.IsType<NotFoundResult>(result);
     }
 }
